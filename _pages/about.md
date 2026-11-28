@@ -52,7 +52,7 @@ I have undertaken DENSE research secondments on data-driven control at [BTU Cott
 
 ### Academic service
 
-I have completed 35+ peer reviews across 12 journals and review for control conferences, as detailed under [academic activities]({{ '/activities/' | relative_url }}).
+I have completed 40+ peer reviews across 12 journals and review for control conferences (IFAC WC, ACC, ECC), as detailed under [academic activities]({{ '/activities/' | relative_url }}).
 
 See my [publications]({{ '/publications/' | relative_url }}) and [ORCID record](https://orcid.org/0000-0002-9936-5792). I welcome research collaborations in nonlinear control, data-driven methods, wind energy, robotics, and autonomous systems.
 

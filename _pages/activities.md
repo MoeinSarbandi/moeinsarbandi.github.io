@@ -18,7 +18,7 @@ Selected photographs from conferences, workshops, and research visits are availa
       <span class="activity-heading">
         <span class="activity-kicker">Service</span>
         <span class="activity-title">Peer-review service</span>
-        <span class="activity-summary">35+ journal reviews across 12 journals, plus conference and community service</span>
+        <span class="activity-summary">40+ journal reviews across 12 journals, plus conference and community service</span>
       </span>
       <span class="activity-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
     </summary>
@@ -57,6 +57,10 @@ Selected photographs from conferences, workshops, and research visits are availa
             <li>
               <span>American Control Conference</span>
               <small>Reviewer · 2026</small>
+            </li>
+            <li>
+              <span>European Control Conference (ECC)</span>
+              <small>Reviewer · 2027</small>
             </li>
             <li>
               <span>Wind Energy Science Conference</span>
