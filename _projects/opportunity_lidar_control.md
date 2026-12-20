@@ -29,6 +29,18 @@ This project investigates how nacelle-mounted LiDAR measurements can be processe
 
 The project is inspired by the [IEA Wind Task 52 Lidar-Assisted Control (LAC) Summer Games 2026](https://zenodo.org/records/21728616), particularly its *6.2M Ultramarathon — Wind Preview Quality* discipline. We use the published material as a research benchmark; **participation in the competition is not required**.
 
+## Core formulation
+
+The wind preview $$\hat v$$ fuses the line-of-sight measurements $$v_{ij}$$ of all beams $$i$$ and range gates $$j$$, each shifted by its transport delay $$\tau_{ij}$$. Its quality is measured by the magnitude-squared coherence with the rotor-effective wind speed $$v_0$$; the smallest detectable eddy size (SDES) is the length scale at which this coherence drops to 0.5:
+
+$$
+\begin{aligned}
+\hat v(t) &= \sum_{i,j} w_{ij}\, v_{ij}(t - \tau_{ij}), \qquad w_{ij} \ge 0,\quad \sum_{i,j} w_{ij} = 1,\\
+\gamma^2(k) &= \frac{\lvert S_{\hat v v_0}(k)\rvert^2}{S_{\hat v\hat v}(k)\,S_{v_0 v_0}(k)},
+\qquad \mathrm{SDES} = \frac{2\pi}{k_{0.5} }, \quad \gamma^2(k_{0.5}) = 0.5
+\end{aligned}
+$$
+
 ## Phase 1: Wind-preview reconstruction and quality assessment (core project)
 
 1. Load and explore the real LiDAR dataset: timestamps, line-of-sight wind speeds, beam identifiers, and measurement-validity flags.

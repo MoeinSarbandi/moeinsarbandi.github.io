@@ -27,6 +27,20 @@ topics: [Data-driven control, DeePC, Robust control, OpenFAST]
 
 This project develops and compares discrete-time data-driven controllers for the NREL 5 MW wind turbine. It starts from a simplified linear model at one operating point, then treats the model as unknown and designs controllers directly from simulated input-state or input-output data.
 
+## Core formulation
+
+The state-feedback gain is computed directly from measured data $$(X_-, X_+, U_-)$$ satisfying $$X_+ = A X_- + B U_-$$, without identifying $$A$$ and $$B$$ (De Persis and Tesi, 2020):
+
+$$
+\begin{aligned}
+\min_{Q,\,X}\ & \operatorname{tr}\big(Q_x X_- Q\big) + \operatorname{tr}(X)\\
+\text{s.t.}\ &
+\begin{bmatrix} X & R^{1/2} U_- Q\\ Q^\top U_-^\top R^{1/2} & X_- Q \end{bmatrix} \succeq 0,\quad
+\begin{bmatrix} X_- Q - I & X_+ Q\\ Q^\top X_+^\top & X_- Q \end{bmatrix} \succeq 0,\\
+& K = U_- Q\,(X_- Q)^{-1}
+\end{aligned}
+$$
+
 ## Main steps
 
 1. Obtain a linear wind-turbine model from OpenFAST or a validated reference model.

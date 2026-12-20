@@ -27,6 +27,18 @@ topics: [Koopman operator, DMDc, EDMD, System identification]
 
 This project compares classical local linearization with data-driven Koopman representations of nonlinear wind-turbine dynamics. The central question is whether Koopman-based models can retain useful linear structure over a wider operating range than a conventional model linearized at one operating point.
 
+## Core formulation
+
+The nonlinear turbine dynamics are lifted with observables $$\psi(x)$$, a linear predictor is identified by least squares (EDMD with control), and the lifted model can then be used in a linear MPC:
+
+$$
+\begin{aligned}
+(A,B) &= \arg\min_{A,B} \sum_{k} \big\lVert \psi(x_{k+1}) - A\,\psi(x_k) - B\,u_k \big\rVert_2^2,\\
+\min_{u_{0:N-1}}\ & \sum_{k=0}^{N-1} \lVert C z_k - r_k\rVert_Q^2 + \lVert u_k\rVert_R^2
+\quad \text{s.t.}\quad z_{k+1} = A z_k + B u_k,\ \ z_0 = \psi(x_0)
+\end{aligned}
+$$
+
 ## Main steps
 
 1. Select a simplified nonlinear wind-turbine model and derive its classical local linearization.

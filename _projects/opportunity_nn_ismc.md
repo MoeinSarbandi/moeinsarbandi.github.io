@@ -27,6 +27,18 @@ topics: [Sliding-mode control, Neural networks, Adaptive control, OpenFAST]
 
 This project builds on an adaptive neural-network integral sliding-mode controller in which neural networks learn unknown floating-wind-turbine dynamics online without prior training. The goal is to reproduce the baseline controller, evaluate it systematically, and investigate practical improvements.
 
+## Core formulation
+
+For $$\dot x = f(x) + B(x)\,u + h(t)$$ with $$f$$, $$B$$ and $$h$$ unknown, two neural networks provide $$\hat f$$ and $$\hat B$$, and their weights $$\hat W$$ are adapted online from the integral sliding variable $$\sigma$$:
+
+$$
+\begin{aligned}
+\sigma &= C(x - x^\ast) + z, \qquad \dot z = -C\big(\hat f(x) + \hat B(x)\,u_0\big),\\
+u &= \underbrace{-\hat B^{+}\hat f - K(x - x^\ast)}_{u_0} - \rho(t)\,\frac{\sigma}{\lVert\sigma\rVert},\\
+\dot{\hat W} &= \operatorname{Proj}\big(\Gamma\,\Lambda^\top(x)\,C^\top \sigma\big)
+\end{aligned}
+$$
+
 ## Main steps
 
 1. Implement the existing controller and test it at different wind speeds and operating conditions.

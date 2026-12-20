@@ -460,7 +460,7 @@ enable_google_verification: true # enables google site verification
 enable_bing_verification: false # enables bing site verification
 enable_cookie_consent: false # enables GDPR-compliant cookie consent dialog (https://github.com/orestbida/cookieconsent)
 enable_masonry: true # enables automatic project cards arrangement
-enable_math: false # Enable MathJax when a page uses TeX equations.
+enable_math: true # Enable MathJax when a page uses TeX equations.
 enable_tooltips: false # enables automatic tooltip links generated for each section titles on pages and posts
 enable_darkmode: false # dark mode intentionally disabled
 enable_navbar_social: false # enables displaying social links in the navbar on the about page

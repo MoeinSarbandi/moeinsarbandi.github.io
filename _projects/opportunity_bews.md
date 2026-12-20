@@ -27,6 +27,19 @@ topics: [Wind estimation, Observers, Individual pitch control, OpenFAST]
 
 Our previous work estimated rotor-effective wind speed, an equivalent wind speed over the full rotor. This project goes one step further by estimating the wind experienced by each individual blade, with potential applications in load reduction and individual pitch control.
 
+## Core formulation
+
+The wind speed $$U_i$$ seen by blade $$i$$ is estimated from its out-of-plane root moment $$M_i$$, using a cone coefficient $$C_m$$ and a super-twisting observer:
+
+$$
+\begin{aligned}
+\varepsilon_i &= M_i - \tfrac12 \rho A R\,\hat U_i^{2}\,
+  C_m\Big(\tfrac{\omega R}{\hat U_i},\,\beta,\,\psi_i\Big),\\
+\dot{\hat U}_i &= k_1 \lvert\varepsilon_i\rvert^{1/2}\operatorname{sign}(\varepsilon_i) + \nu_i,
+\qquad \dot\nu_i = k_2 \operatorname{sign}(\varepsilon_i)
+\end{aligned}
+$$
+
 ## Main steps
 
 1. Review blade-effective wind-speed estimators based on blade-root loads, pitch angle, rotor azimuth, and other turbine measurements.
