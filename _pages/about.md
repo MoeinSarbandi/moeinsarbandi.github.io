@@ -46,9 +46,17 @@ My research focuses on robust nonlinear control, data-driven control, and learni
 - **Nonlinear observers:** second-order sliding-mode observers for state, disturbance, wind-speed, and aerodynamic-parameter estimation
 - **Applications:** renewable-energy systems, especially floating offshore wind turbines
 
-### Research mobility and collaboration
+### Research mobility and international collaboration
 
-I have undertaken DENSE research secondments on data-driven control at [BTU Cottbus–Senftenberg](https://www.b-tu.de/en/) and at the [Sustainable Power Systems Lab](https://sps-lab.org/) at Cyprus University of Technology. I also collaborate with [Prof. Antonella Ferrara’s group](https://scholar.google.com/citations?user=r5JuMskAAAAJ&hl=en) at the University of Pavia.
+As a doctoral candidate in the MSCA DENSE network, I have carried out research secondments at:
+
+- [BTU Cottbus-Senftenberg](https://www.b-tu.de/en/), Germany (host: Prof. Johannes Schiffer): data-driven super-twisting control; joint paper in preparation.
+- [Sustainable Power Systems Lab](https://sps-lab.org/), Cyprus University of Technology (host: Dr. Petros Aristidou).
+
+I also collaborate with:
+
+- [Prof. Antonella Ferrara's group](https://scholar.google.com/citations?user=r5JuMskAAAAJ&hl=en), University of Pavia, Italy: neural-network-based integral sliding mode control of floating wind turbines; joint manuscript.
+- Dr. Abolfazl Lavaei's group, Newcastle University, UK: data-driven sliding mode control; joint paper in preparation.
 
 ### Academic service
 
