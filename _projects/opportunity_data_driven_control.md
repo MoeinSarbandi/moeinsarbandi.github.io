@@ -29,15 +29,33 @@ This project develops and compares discrete-time data-driven controllers for the
 
 ## Core formulation
 
-The state-feedback gain is computed directly from measured data $$(X_-, X_+, U_-)$$ satisfying $$X_+ = A X_- + B U_-$$, without identifying $$A$$ and $$B$$ (De Persis and Tesi, 2020):
+Following De Persis and Tesi (IEEE Transactions on Automatic Control, 2020), a single experiment of length $$T$$ on the system $$x(k+1) = A x(k) + B u(k)$$ is stored in the data matrices
 
 $$
 \begin{aligned}
-\min_{Q,\,X}\ & \operatorname{tr}\big(Q_x X_- Q\big) + \operatorname{tr}(X)\\
+U_{0,1,T} &:= \begin{bmatrix} u_d(0) & u_d(1) & \cdots & u_d(T-1) \end{bmatrix},\\
+X_{0,T} &:= \begin{bmatrix} x_d(0) & x_d(1) & \cdots & x_d(T-1) \end{bmatrix},\\
+X_{1,T} &:= \begin{bmatrix} x_d(1) & x_d(2) & \cdots & x_d(T) \end{bmatrix},
+\end{aligned}
+$$
+
+which satisfy
+
+$$
+X_{1,T} = \begin{bmatrix} B & A \end{bmatrix} \begin{bmatrix} U_{0,1,T}\\ X_{0,T} \end{bmatrix},
+\qquad
+\operatorname{rank} \begin{bmatrix} U_{0,1,T}\\ X_{0,T} \end{bmatrix} = n + m.
+$$
+
+The LQR gain is then obtained from data alone, without identifying $$A$$ and $$B$$, by solving the semidefinite program
+
+$$
+\begin{aligned}
+\min_{Q,\,X}\ & \operatorname{trace}\big(Q_x X_{0,T} Q\big) + \operatorname{trace}(X)\\
 \text{s.t.}\ &
-\begin{bmatrix} X & R^{1/2} U_- Q\\ Q^\top U_-^\top R^{1/2} & X_- Q \end{bmatrix} \succeq 0,\quad
-\begin{bmatrix} X_- Q - I & X_+ Q\\ Q^\top X_+^\top & X_- Q \end{bmatrix} \succeq 0,\\
-& K = U_- Q\,(X_- Q)^{-1}
+\begin{bmatrix} X & R^{1/2} U_{0,1,T} Q\\ Q^\top U_{0,1,T}^\top R^{1/2} & X_{0,T} Q \end{bmatrix} \succeq 0,\quad
+\begin{bmatrix} X_{0,T} Q - I_n & X_{1,T} Q\\ Q^\top X_{1,T}^\top & X_{0,T} Q \end{bmatrix} \succeq 0,\\
+& K = U_{0,1,T}\, Q\, (X_{0,T} Q)^{-1}.
 \end{aligned}
 $$
 

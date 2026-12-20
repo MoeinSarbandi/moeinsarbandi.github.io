@@ -29,14 +29,32 @@ This project compares classical local linearization with data-driven Koopman rep
 
 ## Core formulation
 
-The nonlinear turbine dynamics are lifted with observables $$\psi(x)$$, a linear predictor is identified by least squares (EDMD with control), and the lifted model can then be used in a linear MPC:
+Following Korda and Mezić (Automatica, 2018), the Koopman operator $$\mathcal{K}$$ of a nonlinear system $$x^+ = f(x)$$ acts linearly on observables $$\psi$$:
 
 $$
-\begin{aligned}
-(A,B) &= \arg\min_{A,B} \sum_{k} \big\lVert \psi(x_{k+1}) - A\,\psi(x_k) - B\,u_k \big\rVert_2^2,\\
-\min_{u_{0:N-1}}\ & \sum_{k=0}^{N-1} \lVert C z_k - r_k\rVert_Q^2 + \lVert u_k\rVert_R^2
-\quad \text{s.t.}\quad z_{k+1} = A z_k + B u_k,\ \ z_0 = \psi(x_0)
-\end{aligned}
+(\mathcal{K}\psi)(x) = \psi(f(x)).
+$$
+
+For the controlled system, lifting the state with $$\psi$$ gives a linear predictor of the nonlinear dynamics:
+
+$$
+\underbrace{x^+ = f(x,u)}_{\text{nonlinear} }
+\quad \xrightarrow{\ \ z_0 = \psi(x_0)\ \ } \quad
+\underbrace{z^+ = A z + B u, \qquad \hat x = C z}_{\text{linear} }
+$$
+
+The matrices $$A$$ and $$B$$ are identified from data pairs $$y_i = f(x_i, u_i)$$ by extended dynamic mode decomposition (EDMD):
+
+$$
+\min_{A,B}\ \lVert Y_{\mathrm{lift} } - A X_{\mathrm{lift} } - B U \rVert_F,
+\qquad
+[A,\ B] = Y_{\mathrm{lift} } \begin{bmatrix} X_{\mathrm{lift} }\\ U \end{bmatrix}^{\dagger},
+$$
+
+$$
+X_{\mathrm{lift} } = \begin{bmatrix} \psi(x_1) & \cdots & \psi(x_K) \end{bmatrix},
+\qquad
+Y_{\mathrm{lift} } = \begin{bmatrix} \psi(y_1) & \cdots & \psi(y_K) \end{bmatrix}.
 $$
 
 ## Main steps
