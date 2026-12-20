@@ -50,13 +50,13 @@ My research focuses on robust nonlinear control, data-driven control, and learni
 
 As a doctoral candidate in the MSCA DENSE network, I have carried out research secondments at:
 
-- [BTU Cottbus-Senftenberg](https://www.b-tu.de/en/), Germany (host: Prof. Johannes Schiffer): data-driven super-twisting control; joint paper in preparation.
-- [Sustainable Power Systems Lab](https://sps-lab.org/), Cyprus University of Technology (host: Dr. Petros Aristidou).
+- BTU Cottbus-Senftenberg, Germany (host: [Prof. Johannes Schiffer](https://scholar.google.com/citations?user=Zk26WrgAAAAJ&hl=en)): data-driven super-twisting control; joint paper in preparation.
+- Sustainable Power Systems Lab, Cyprus University of Technology, Cyprus (host: [Dr. Petros Aristidou](https://scholar.google.com/citations?user=JShsAdoAAAAJ&hl=en)).
 
 I also collaborate with:
 
-- [Prof. Antonella Ferrara's group](https://scholar.google.com/citations?user=r5JuMskAAAAJ&hl=en), University of Pavia, Italy: neural-network-based integral sliding mode control of floating wind turbines; joint manuscript.
-- Dr. Abolfazl Lavaei's group, Newcastle University, UK: data-driven sliding mode control; joint paper in preparation.
+- [Prof. Antonella Ferrara](https://scholar.google.com/citations?user=r5JuMskAAAAJ&hl=en)'s group, University of Pavia, Italy: neural-network-based integral sliding mode control of floating wind turbines; joint manuscript.
+- [Dr. Abolfazl Lavaei](https://scholar.google.com/citations?user=zBjcsNAAAAAJ&hl=en)'s group, Newcastle University, UK: data-driven sliding mode control; joint paper in preparation.
 
 ### Academic service
 
