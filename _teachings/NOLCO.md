@@ -28,7 +28,7 @@ schedule:
 
 ## Course Overview
 
-NOLCO is a hands-on lab for the EU-CORE Master Programme (European Master on Control of Renewable Energy Systems), focused on designing nonlinear controllers for variable-speed wind turbines operating in Region III (rated power regulation). By the end of the lab, students will be able to:
+NOLCO is a 16-hour hands-on lab for 17 students for the EU-CORE Master Programme (European Master on Control of Renewable Energy Systems), focused on designing nonlinear controllers for variable-speed wind turbines operating in Region III (rated power regulation). By the end of the lab, students will be able to:
 
 - Derive and linearize the nonlinear aerodynamic model of a wind turbine rotor
 - Design an input-output linearization controller for rotor-speed regulation

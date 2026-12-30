@@ -51,7 +51,7 @@ My research focuses on robust nonlinear control, data-driven control, and learni
 As a doctoral candidate in the MSCA DENSE network, I have carried out research secondments at:
 
 - BTU Cottbus-Senftenberg, Germany (host: [Prof. Johannes Schiffer](https://scholar.google.com/citations?user=Zk26WrgAAAAJ&hl=en)): data-driven super-twisting control; joint paper in preparation.
-- Sustainable Power Systems Lab, Cyprus University of Technology, Cyprus (host: [Dr. Petros Aristidou](https://scholar.google.com/citations?user=JShsAdoAAAAJ&hl=en)).
+- Sustainable Power Systems Lab, Cyprus University of Technology, Cyprus (host: [Prof. Petros Aristidou](https://scholar.google.com/citations?user=JShsAdoAAAAJ&hl=en)).
 
 I also collaborate with:
 
@@ -60,7 +60,7 @@ I also collaborate with:
 
 ### Academic service
 
-I have completed 40+ peer reviews across 12 journals and review for control conferences (IFAC WC, ACC, ECC), as detailed under [academic activities]({{ '/activities/' | relative_url }}).
+I have completed 40+ peer reviews across 13 journals and review for control conferences (IFAC WC, ACC, ECC), as detailed under [academic activities]({{ '/activities/' | relative_url }}).
 
 See my [publications]({{ '/publications/' | relative_url }}) and [ORCID record](https://orcid.org/0000-0002-9936-5792). I welcome research collaborations in nonlinear control, data-driven methods, wind energy, robotics, and autonomous systems.
 

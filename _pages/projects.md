@@ -9,7 +9,7 @@ nav_order: 3
 horizontal: false
 ---
 
-I supervise student projects at the intersection of nonlinear control, data-driven methods, learning-based control, and floating offshore wind turbines. The topics below combine a clear research question with reproducible simulation or data analysis.
+I supervise student projects at the intersection of nonlinear control, data-driven methods, learning-based control, and floating offshore wind turbines. Since 2025, I have supervised 7 EU-CORE MSc research projects involving 15 students in total, including 5 ongoing projects in 2026-2027. The topics below combine a clear research question with reproducible simulation or data analysis.
 
 ## Current student projects
 

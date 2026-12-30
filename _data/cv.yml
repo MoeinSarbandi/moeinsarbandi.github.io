@@ -28,11 +28,12 @@ cv:
         area: Automatic Control
         studyType: PhD
         start_date: 2024-10-01
-        end_date: 2027-12-31
+        end_date: 2027-09-30
         highlights:
           - "Thesis: Robust, Data-Driven, and Learning-Based Control of Uncertain Nonlinear Systems, with Application to Floating Wind Turbines"
           - "Supervisors: Prof. Franck Plestan and Prof. Mohamed Assaad Hamida"
           - Marie Skłodowska-Curie Actions Doctoral Fellow in the DENSE Doctoral Network
+          - Expected completion: September 2027
 
       - institution: K. N. Toosi University of Technology
         location: Tehran, Iran
@@ -73,8 +74,8 @@ cv:
         position: Course and Lab Instructor — NOLCO
         location: Nantes, France
         start_date: 2026-09-01
-        end_date: 2026-12-31
-        summary: Scheduled co-instructor with Prof. Franck Plestan for nonlinear control of wind turbines; role expanded from laboratory instruction to course and lab instruction.
+        end_date: 2027-01-31
+        summary: Co-instructor with Prof. Franck Plestan for nonlinear control of wind turbines (12 h, 32 students); role expanded from laboratory instruction to course and lab instruction, including Nonlinear Control Systems TP sessions in January 2027.
 
       - company: Brandenburg University of Technology Cottbus-Senftenberg (BTU)
         position: Research Secondment
@@ -88,13 +89,14 @@ cv:
         location: Nantes, France
         start_date: 2025-01-01
         end_date: present
-        summary: Define research projects and hold weekly supervision meetings with students in the European Master in Control of Renewable Energy Systems.
+        summary: Define research projects and hold weekly supervision meetings with students in the European Master in Control of Renewable Energy Systems; 7 MSc research projects and 15 students supervised in total (5 ongoing projects in 2026-2027 and 2 projects in 2025).
 
       - company: École Centrale Nantes
         position: Course Instructor — SIMUS (Introduction to MATLAB & Simulink)
         location: Nantes, France
         start_date: 2025-09-01
         end_date: 2025-12-31
+        summary: 16 h, 15 students.
         highlights:
           - Course teaching, homework design and grading, and exam design and grading
 
@@ -103,6 +105,7 @@ cv:
         location: Nantes, France
         start_date: 2025-09-01
         end_date: 2025-12-31
+        summary: 16 h, 17 students.
         highlights:
           - Co-instructor with Prof. Franck Plestan
           - Two-part laboratory covering aerodynamic control and PMSG electrical control
@@ -144,6 +147,18 @@ cv:
         keywords: "Renewable-energy systems, particularly floating offshore wind turbines"
 
     Honors and Awards:
+      - title: Marie Skłodowska-Curie Actions (MSCA) Doctoral Fellowship
+        date: 2024-10-01
+        awarder: Horizon Europe — DENSE Doctoral Network
+        summary: Doctoral fellowship at École Centrale Nantes / LS2N, 2024-2027.
+      - title: Conference paper highly graded and invited to a journal special issue
+        date: 2026-11-04
+        awarder: MEDPOWER 2026
+        summary: Paper presented in Paphos, Cyprus, and invited to the special issue "Selected papers from MEDPOWER 2026" of Sustainable Energy, Grids and Networks.
+      - title: Presentation selected among the best
+        date: 2026-07-01
+        awarder: ED SIS and SPI.bzh PhD Students' Seminar
+        summary: Selected among the best presentations at the doctoral schools' seminar in Vannes, France.
       - title: Ranked 2nd among all MSc students in Control Engineering
         date: 2022-01-01
         awarder: K. N. Toosi University of Technology
@@ -154,7 +169,7 @@ cv:
         summary: National university entrance examination for the MSc degree in Electrical Engineering, among approximately 14,000 participants nationwide.
 
     Academic Service:
-      - bullet: "Journal reviewer (40+ completed reviews across 12 journals): Automatica, IEEE Transactions on Cybernetics, IEEE Transactions on Power Systems, IEEE Transactions on Aerospace and Electronic Systems, ISA Transactions, Energy, Energy Reports, Scientific Reports, Wind Engineering, The Journal of Supercomputing, International Journal of Intelligent Robotics and Applications, and International Journal of Machine Learning and Cybernetics"
+      - bullet: "Journal reviewer (40+ completed reviews across 13 journals): Automatica, IEEE Transactions on Cybernetics, IEEE Transactions on Power Systems, IEEE Transactions on Aerospace and Electronic Systems, ISA Transactions, Energy, Energy Reports, Scientific Reports, Wind Engineering, The Journal of Supercomputing, International Journal of Intelligent Robotics and Applications, International Journal of Machine Learning and Cybernetics, and IFAC Journal of Systems and Control"
       - bullet: "Conference reviewer: IFAC World Congress 2026, American Control Conference 2026, European Control Conference 2027"
       - bullet: "Organizing committee member: Wind Energy Science Conference 2025, Nantes"
 
@@ -207,7 +222,7 @@ cv:
       - name: English
         summary: C1 — IELTS Academic overall band 7.0
       - name: French
-        summary: A1/A2 — basic conversational ability
+        summary: A2 — elementary
 
     References:
       - name: Prof. Franck Plestan

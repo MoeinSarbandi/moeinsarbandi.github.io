@@ -18,14 +18,14 @@ Selected photographs from conferences, workshops, and research visits are availa
       <span class="activity-heading">
         <span class="activity-kicker">Service</span>
         <span class="activity-title">Peer-review service</span>
-        <span class="activity-summary">40+ journal reviews across 12 journals, plus conference and community service</span>
+        <span class="activity-summary">40+ journal reviews across 13 journals, plus conference and community service</span>
       </span>
       <span class="activity-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
     </summary>
 
     <div class="activity-content">
       <p class="activity-note">
-        I review research in automatic control, nonlinear systems, intelligent systems, and renewable energy. My journal reviewing spans 12 journals, alongside service for international control conferences. Manuscript details remain confidential.
+        I review research in automatic control, nonlinear systems, intelligent systems, and renewable energy. My journal reviewing spans 13 journals, alongside service for international control conferences. Manuscript details remain confidential.
       </p>
 
       <div class="activity-columns">
@@ -44,6 +44,7 @@ Selected photographs from conferences, workshops, and research visits are availa
             <li><span>Wind Engineering</span></li>
             <li><span>International Journal of Intelligent Robotics and Applications</span></li>
             <li><span>International Journal of Machine Learning and Cybernetics</span></li>
+            <li><span>IFAC Journal of Systems and Control</span></li>
           </ul>
         </section>
 

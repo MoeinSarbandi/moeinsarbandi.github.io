@@ -39,7 +39,7 @@ schedule:
 
 ## Course Overview
 
-This course introduces MATLAB and Simulink as tools for simulating and controlling dynamic systems.
+This 16-hour course, taught to 15 students, introduces MATLAB and Simulink as tools for simulating and controlling dynamic systems.
 
 By the end of the course, students will be able to:
 
