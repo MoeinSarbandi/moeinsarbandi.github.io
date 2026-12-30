@@ -38,6 +38,8 @@ Rendered inside Jekyll-Scholar's <ol class="bibliography">.
       <em>{{ entry.journal }}</em>
     {%- elsif entry.type == 'inproceedings' -%}
       <em>{{ entry.booktitle }}</em>
+    {%- elsif entry.type == 'unpublished' and entry.website_status == 'in_preparation' -%}
+      <em>manuscript in preparation</em>
     {%- elsif entry.type == 'unpublished' -%}
       <em>under review</em>
     {%- elsif entry.booktitle -%}
