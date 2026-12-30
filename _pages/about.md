@@ -39,12 +39,14 @@ My research focuses on robust nonlinear control, data-driven control, and learni
 
 ### Research interests
 
-- **Adaptive and robust nonlinear control:** integral sliding-mode control, super-twisting algorithms, adaptive-gain methods, and CLF-QP
-- **Data-driven control:** Willems' Fundamental Lemma, robust informativity using QMI/S-lemma tools, Koopman-operator methods, and DeePC
-- **Learning-based control:** online neural networks integrated with classical sliding-mode designs
-- **Predictive control:** model predictive control and data-enabled predictive control
-- **Nonlinear observers:** second-order sliding-mode observers for state, disturbance, wind-speed, and aerodynamic-parameter estimation
-- **Applications:** renewable-energy systems, especially floating offshore wind turbines
+My work sits at the intersection of robust nonlinear control, direct data-driven control, and learning-based control for uncertain systems, always with formal stability guarantees. I design controllers directly from noisy data, without identifying the plant, or with neural networks trained online, and validate them on floating offshore wind turbines in OpenFAST, in software-in-the-loop, and in scaled experiments.
+
+- **Robust nonlinear control:** adaptive higher-order sliding modes, super-twisting and integral sliding-mode control, and adaptive-gain laws for systems with matched and unmatched uncertainties
+- **Data-driven control:** data informativity and Willems' Fundamental Lemma, necessary and sufficient conditions on noisy data for sliding-mode control, Koopman-operator methods (DMDc, EDMD), and data-enabled predictive control (DeePC)
+- **Learning-based control with guarantees:** online neural-network learning integrated with integral sliding-mode designs, keeping Lyapunov-based stability certificates
+- **Nonlinear estimation:** second-order sliding-mode observers for state, disturbance, blade-effective wind-speed, and aerodynamic-parameter estimation
+- **Optimization-based control:** model predictive control, control Lyapunov function-based quadratic programming (CLF-QP), and LMI/S-lemma formulations for analysis and synthesis
+- **Applications:** floating offshore wind turbines and energy systems, including grid-connected operation and active distribution networks
 
 ### Research mobility and international collaboration
 
