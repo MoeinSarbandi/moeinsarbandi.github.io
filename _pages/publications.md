@@ -24,7 +24,17 @@ My research covers robust and data-driven control, with applications to [floatin
 
 <h2 class="pub-section-heading">Conference Papers</h2>
 <div class="publications publications-compact" data-pub-prefix="C">
-{% bibliography --template bib_compact --query @inproceedings --group_by none %}
+{% bibliography --template bib_compact --query @inproceedings[website_status=conference] --group_by none %}
+</div>
+
+<h2 class="pub-section-heading">Conference Talks without Proceedings</h2>
+<div class="publications publications-compact" data-pub-prefix="T">
+{% bibliography --template bib_compact --query @inproceedings[website_status=talk] --group_by none %}
+</div>
+
+<h2 class="pub-section-heading">Manuscripts in Preparation</h2>
+<div class="publications publications-compact" data-pub-prefix="P">
+{% bibliography --template bib_compact --query @unpublished[website_status=in_preparation] --group_by none %}
 </div>
 
 <style>
