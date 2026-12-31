@@ -10,10 +10,10 @@
   const french = document.getElementById("passport-text");
   const words = (french && JSON.parse(french.textContent)) || {};
   const tr = (s) => {
-    if (words[s]) return words[s];
     const n = String(s).match(/\d+/g) || [];
-    const q = words[String(s).replace(/\d+/g, "{n}")];
-    return q ? q.replace(/\{n\}/g, () => n.shift()) : s;
+    const q = words[s] || words[String(s).replace(/\d+/g, "{n}")];
+    // Plain text only: remove what could start a tag or end an attribute, because the text is written into the page as HTML
+    return q ? q.replace(/[<>"]/g, "").replace(/\{n\}/g, () => n.shift()) : s;
   };
   const W = 420;
   const H = 596;
