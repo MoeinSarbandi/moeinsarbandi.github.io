@@ -1,3 +1,4 @@
+{% assign t = site.data.i18n[page.lang] | default: site.data.i18n.en %}
 {% assign news_items = site.news | sort: 'date' | reverse %}
 {% if page.announcements.enabled and page.announcements.limit %}
   {% assign news_limit = page.announcements.limit %}
@@ -5,19 +6,23 @@
   {% assign news_limit = news_items.size %}
 {% endif %}
 {% if news_items.size > 0 %}
-  <div class="academic-news{% if page.announcements.scrollable %} academic-news-scroll{% endif %}"{% if page.announcements.scrollable %} tabindex="0" role="region" aria-label="Research news, scroll for older updates"{% endif %}>
+  <div class="academic-news{% if page.announcements.scrollable %} academic-news-scroll{% endif %}"{% if page.announcements.scrollable %} tabindex="0" role="region" aria-label="{{ t.news.region }}"{% endif %}>
     {% for item in news_items limit: news_limit %}
       <article class="academic-news-row">
-        <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{% if item.display_date %}{{ item.display_date }}{% else %}{{ item.date | date: '%b %Y' }}{% endif %}</time>
-        <div class="academic-news-copy">{% if item.inline %}{{ item.content }}{% else %}<a href="{{ item.url | relative_url }}">{{ item.title }}</a>{% endif %}</div>
+        <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{% if item.display_date %}{{ item.display_date }}{% elsif page.lang == 'fr' %}{% include date_fr.liquid date=item.date short=true %}{% else %}{{ item.date | date: '%b %Y' }}{% endif %}</time>
+        {% if page.lang == 'fr' and item.fr %}
+          <div class="academic-news-copy">{{ item.fr | markdownify }}</div>
+        {% else %}
+          <div class="academic-news-copy"{% if page.lang == 'fr' %} lang="en"{% endif %}>{% if item.inline %}{{ item.content }}{% else %}<a href="{{ item.url | relative_url }}">{{ item.title }}</a>{% endif %}</div>
+        {% endif %}
       </article>
     {% endfor %}
   </div>
   {% if page.announcements.enabled %}
-    <p class="academic-news-archive"><a href="{{ '/news/' | relative_url }}">View all news &rarr;</a></p>
+    <p class="academic-news-archive"><a href="{{ t.urls.news | relative_url }}">{{ t.news.view_all }} &rarr;</a></p>
   {% endif %}
 {% else %}
-  <p>No news yet.</p>
+  <p>{{ t.news.empty }}</p>
 {% endif %}
 <style>
   .academic-news-scroll { max-height: 16.5rem; overflow-y: auto; scrollbar-width: thin; padding-right: .5rem; }

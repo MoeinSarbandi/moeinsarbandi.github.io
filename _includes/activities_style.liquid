@@ -1,0 +1,191 @@
+<style>
+  .activity-sections {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .activity-section {
+    overflow: hidden;
+    border: 1px solid var(--global-divider-color, #d7d7d7);
+    border-radius: 0.75rem;
+    background: var(--global-bg-color, #fff);
+    transition:
+      border-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+
+  .activity-section[open] {
+    border-color: color-mix(in srgb, var(--global-theme-color, #b509ac) 55%, var(--global-divider-color, #d7d7d7));
+    box-shadow: 0 0.65rem 1.6rem rgba(0, 0, 0, 0.08);
+  }
+
+  .activity-section summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.25rem 1.4rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .activity-section summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .activity-section summary:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--global-theme-color, #b509ac) 35%, transparent);
+    outline-offset: -3px;
+  }
+
+  .activity-heading {
+    display: grid;
+    min-width: 0;
+  }
+
+  .activity-kicker {
+    margin-bottom: 0.15rem;
+    color: var(--global-theme-color, #b509ac);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .activity-title {
+    color: var(--global-text-color, #111);
+    font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .activity-summary {
+    margin-top: 0.25rem;
+    color: var(--global-text-color-light, #666);
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .activity-chevron {
+    flex: 0 0 auto;
+    color: var(--global-theme-color, #b509ac);
+    transition: transform 160ms ease;
+  }
+
+  .activity-section[open] .activity-chevron {
+    transform: rotate(180deg);
+  }
+
+  .activity-content {
+    padding: 0 1.4rem 1.4rem;
+    border-top: 1px solid var(--global-divider-color, #d7d7d7);
+  }
+
+  .activity-note {
+    margin: 1.2rem 0;
+    color: var(--global-text-color-light, #666);
+    font-size: 0.94rem;
+  }
+
+  .activity-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .activity-columns h2,
+  .activity-record h2 {
+    margin: 0;
+    color: var(--global-text-color, #111);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .activity-columns h2 {
+    margin-bottom: 0.6rem;
+  }
+
+  .activity-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .activity-list li {
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--global-divider-color, #d7d7d7);
+  }
+
+  .activity-list li:first-child {
+    border-top: 0;
+  }
+
+  .activity-list-detailed li {
+    display: grid;
+    gap: 0.1rem;
+  }
+
+  .activity-list small,
+  .activity-meta {
+    color: var(--global-text-color-light, #666);
+    font-size: 0.82rem;
+  }
+
+  .activity-records {
+    padding-top: 0.1rem;
+  }
+
+  .activity-record {
+    padding: 1.1rem 0;
+    border-top: 1px solid var(--global-divider-color, #d7d7d7);
+  }
+
+  .activity-record:first-child {
+    border-top: 0;
+  }
+
+  .activity-record p {
+    margin: 0.35rem 0 0;
+    line-height: 1.5;
+  }
+
+  .activity-record .activity-meta {
+    margin: 0 0 0.25rem;
+  }
+
+  .activity-record-upcoming {
+    border-left: 3px solid var(--global-theme-color, #b509ac);
+    padding-left: 1rem;
+  }
+
+  .activity-badge {
+    display: inline-block;
+    margin-right: 0.45rem;
+    padding: 0.16rem 0.48rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--global-theme-color, #b509ac) 12%, transparent);
+    color: var(--global-theme-color, #b509ac);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 700px) {
+    .activity-section summary {
+      gap: 0.85rem;
+      padding: 1rem;
+    }
+
+    .activity-content {
+      padding: 0 1rem 1rem;
+    }
+
+    .activity-columns {
+      grid-template-columns: 1fr;
+      gap: 1.35rem;
+    }
+  }
+</style>

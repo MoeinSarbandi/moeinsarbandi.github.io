@@ -1,8 +1,13 @@
+{% assign t = site.data.i18n[page.lang] | default: site.data.i18n.en %}
 <div class="publications selected-publications-compact">
-  {% bibliography --template bib_compact --query @*[selected=true] --group_by none %}
+  {% if page.lang == 'fr' %}
+    {% bibliography --template bib_compact_fr --query @*[selected=true] --group_by none %}
+  {% else %}
+    {% bibliography --template bib_compact --query @*[selected=true] --group_by none %}
+  {% endif %}
 </div>
 <p class="selected-publications-more">
-  <a href="{{ '/publications/' | relative_url }}">View all publications &rarr;</a>
+  <a href="{{ t.urls.publications | relative_url }}">{{ t.publications.view_all }} &rarr;</a>
 </p>
 <style>
   .selected-publications-compact ol.bibliography {

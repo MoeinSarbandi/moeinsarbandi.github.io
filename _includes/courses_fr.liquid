@@ -1,0 +1,38 @@
+{% comment %}
+  French version of the theme's courses.liquid. Loops over the English courses (_teachings) and shows
+  the French page whose `translation_of` is the course URL, or the English text if there is none.
+{% endcomment %}
+<div class="courses">
+  {% assign courses_by_year = site.teachings | sort: 'year' | reverse | group_by: 'year' %}
+
+  {% for year_group in courses_by_year %}
+    <h2 class="year">{{ year_group.name }}</h2>
+    <div class="course-list">
+      {% assign year_courses = year_group.items | sort: 'term' %}
+      {% for item in year_courses %}
+        {% assign course = site.pages | where: 'translation_of', item.url | first | default: item %}
+        <div class="course-item"{% if course.lang != 'fr' %} lang="en"{% endif %}>
+          <h3 class="course-title">
+            <a href="{{ course.url | relative_url }}">{{ course.title }}</a>
+          </h3>
+
+          <div class="course-meta">
+            {% if course.term %}
+              <span class="course-term">{{ course.term }}</span>
+            {% endif %}
+
+            {% if course.instructor %}
+              <span class="course-instructor">{{ course.instructor }}</span>
+            {% endif %}
+          </div>
+
+          {% if course.description %}
+            <div class="course-description">
+              {{ course.description | markdownify }}
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+</div>

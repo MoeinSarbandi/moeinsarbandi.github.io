@@ -1,0 +1,11 @@
+{%- comment -%}
+  Writes a date in French: "4 novembre 2026", "1er janvier 2025", or "nov. 2026" with short=true.
+{%- endcomment -%}
+{%- assign month_index = include.date | date: '%-m' | minus: 1 -%}
+{%- assign year = include.date | date: '%Y' -%}
+{%- if include.short -%}
+  {{ site.data.i18n.fr.months_short[month_index] }} {{ year }}
+{%- else -%}
+  {%- assign day = include.date | date: '%-d' -%}
+  {{ day }}{% if day == '1' %}er{% endif %} {{ site.data.i18n.fr.months[month_index] }} {{ year }}
+{%- endif -%}

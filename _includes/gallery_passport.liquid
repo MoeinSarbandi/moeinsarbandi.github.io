@@ -1,0 +1,21 @@
+{% comment %}
+  Research passport, used by the English and French galleries. The script holds the English text.
+  The French page adds the French text from _data/passport_fr.yml.
+{% endcomment %}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Marcellus&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/passport.css' | relative_url }}">
+
+<div
+  id="passport"
+  class="passport"
+  data-images="{{ '/assets/img/gallery/' | relative_url }}"
+  data-gallery=""
+  data-portrait="{{ '/assets/img/passport/portrait.webp' | relative_url }}"
+  data-open="0"
+></div>
+{% if page.lang == 'fr' %}
+  <script type="application/json" id="passport-text">
+    {{ site.data.passport_fr | jsonify }}
+  </script>
+{% endif %}
+<script defer src="{{ '/assets/js/passport.js' | relative_url }}"></script>

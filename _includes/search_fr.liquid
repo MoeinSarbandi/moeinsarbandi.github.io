@@ -1,0 +1,104 @@
+{% comment %}
+  Search window of the French pages: the al_search widget with French entries.
+  `description` is not displayed; it lets people search without typing accents.
+{% endcomment %}
+{% assign french_pages = site.pages | where: 'lang', 'fr' %}
+<script type="module" src="{{ '/assets/al_search/js/search/ninja-keys.min.js' | relative_url }}"></script>
+<ninja-keys hideBreadcrumbs noAutoLoadMdIcons placeholder="Rechercher sur le site">
+  <div class="search-help" slot="footer">
+    <span><kbd>Entrée</kbd> ouvrir</span>
+    <span><kbd>↑</kbd> <kbd>↓</kbd> parcourir</span>
+    <span><kbd>Échap</kbd> fermer</span>
+  </div>
+</ninja-keys>
+<style>
+  .search-help {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    padding: 0.55rem 1rem;
+    border-top: 1px solid var(--global-divider-color);
+    color: var(--global-text-color-light);
+    font-size: 0.75rem;
+  }
+</style>
+<script src="{{ '/assets/al_search/js/search-setup.js' | relative_url }}"></script>
+<script>
+  (() => {
+    const openPage = (url) => () => {
+      window.location.href = url;
+    };
+    const openTab = (url) => () => {
+      window.open(url, "_blank");
+    };
+
+    document.querySelector("ninja-keys").data = [
+      {% assign nav_pages = french_pages | where: 'nav_fr', true | sort: 'nav_order' %}
+      {% for p in nav_pages %}
+        {% capture plain %}{{ p.nav_title | default: p.title }} {{ p.description }}{% endcapture %}
+        {
+          id: "nav-{{ forloop.index }}",
+          title: {{ p.nav_title | default: p.title | jsonify }},
+          description: {{ plain | regex_replace: '[[:space:]’]+', ' ' | remove_accents | jsonify }},
+          section: "Navigation",
+          handler: openPage({{ p.url | relative_url | jsonify }}),
+        },
+      {% endfor %}
+      {% for project in site.projects %}
+        {% assign p = french_pages | where: 'translation_of', project.url | first | default: project %}
+        {% capture plain %}{{ p.title }} {{ p.description }}{% endcapture %}
+        {
+          id: "projet-{{ forloop.index }}",
+          title: {{ p.title | jsonify }},
+          description: {{ plain | regex_replace: '[[:space:]’]+', ' ' | remove_accents | jsonify }},
+          section: "Projets",
+          handler: openPage({{ p.url | relative_url | jsonify }}),
+        },
+      {% endfor %}
+      {% for course in site.teachings %}
+        {% assign p = french_pages | where: 'translation_of', course.url | first | default: course %}
+        {% capture plain %}{{ p.title }} {{ p.description }}{% endcapture %}
+        {
+          id: "cours-{{ forloop.index }}",
+          title: {{ p.title | jsonify }},
+          description: {{ plain | regex_replace: '[[:space:]’]+', ' ' | remove_accents | jsonify }},
+          section: "Enseignement",
+          handler: openPage({{ p.url | relative_url | jsonify }}),
+        },
+      {% endfor %}
+      {% assign news_items = site.news | sort: 'date' | reverse %}
+      {% for item in news_items %}
+        {% if item.fr %}
+          {% assign plain = item.fr | markdownify | strip_html | strip_newlines | strip %}
+          {
+            id: "actualite-{{ forloop.index }}",
+            title: {{ plain | truncatewords: 13 | jsonify }},
+            description: {{ plain | regex_replace: '[[:space:]’]+', ' ' | remove_accents | jsonify }},
+            section: "Actualités",
+            handler: openPage({{ site.data.i18n.fr.urls.news | relative_url | jsonify }}),
+          },
+        {% endif %}
+      {% endfor %}
+      {% assign socials = site.data.socials %}
+      {% if socials.email %}
+        { id: "profil-courriel", title: "Courriel", description: "email mail contact", section: "Profils", handler: openTab("mailto:{{ socials.email | encode_email }}") },
+      {% endif %}
+      {% if socials.github_username %}
+        { id: "profil-github", title: "GitHub", section: "Profils", handler: openTab("https://github.com/{{ socials.github_username }}") },
+      {% endif %}
+      {% if socials.linkedin_username %}
+        { id: "profil-linkedin", title: "LinkedIn", section: "Profils", handler: openTab("https://www.linkedin.com/in/{{ socials.linkedin_username }}") },
+      {% endif %}
+      {% if socials.orcid_id %}
+        { id: "profil-orcid", title: "ORCID", section: "Profils", handler: openTab("https://orcid.org/{{ socials.orcid_id }}") },
+      {% endif %}
+      {% if socials.scholar_userid %}
+        { id: "profil-scholar", title: "Google Scholar", section: "Profils", handler: openTab("https://scholar.google.com/citations?user={{ socials.scholar_userid }}") },
+      {% endif %}
+      {% if socials.dblp_url %}
+        { id: "profil-dblp", title: "DBLP", section: "Profils", handler: openTab({{ socials.dblp_url | jsonify }}) },
+      {% endif %}
+    ];
+  })();
+</script>
+<script src="{{ '/assets/al_search/js/shortcut-key.js' | relative_url }}"></script>
