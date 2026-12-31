@@ -1,0 +1,677 @@
+<!DOCTYPE html> <html lang="fr"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta name="google-site-verification" content="Pn7CJlMYfzShrknW0cnIJhOudpF3zwrSj1aQXbUpres"> <meta http-equiv="Permissions-Policy" content="interest-cohort=()"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title>Projets de master en commande des éoliennes | Moein Sarbandi</title> <meta name="author" content="Moein Sarbandi"> <meta name="description" content="Projets de master, en cours et terminés, en automatique et en énergie éolienne."> <meta name="keywords" content="Moein Sarbandi, automatique, commande non linéaire, commande robuste, commande adaptative, commande basée sur les données, informativité des données, lemme fondamental de Willems, commande par modes glissants, super-twisting, modes glissants intégraux, observateurs non linéaires, opérateur de Koopman, DeePC, éoliennes flottantes, estimation de la vitesse du vent, OpenFAST, Centrale Nantes, LS2N, réseau doctoral DENSE"> <link rel="alternate" hreflang="en" href="https://moeinsarbandi.github.io/projects/"> <link rel="alternate" hreflang="fr" href="https://moeinsarbandi.github.io/fr/projets/"> <link rel="alternate" hreflang="x-default" href="https://moeinsarbandi.github.io/projects/"> <meta property="og:site_name" content="Moein Sarbandi"> <meta property="og:type" content="website"> <meta property="og:title" content="Projets de master en commande des éoliennes | Moein Sarbandi"> <meta property="og:url" content="https://moeinsarbandi.github.io/fr/projets/"> <meta property="og:description" content="Projets de master, en cours et terminés, en automatique et en énergie éolienne."> <meta property="og:locale" content="fr_FR"> <meta property="og:locale:alternate" content="en_US"> <meta property="og:image" content="https://moeinsarbandi.github.io/assets/img/academic-preview.jpg"> <meta property="og:image:alt" content="Moein Sarbandi, chercheur en automatique à Centrale Nantes et au LS2N"> <meta name="twitter:card" content="summary_large_image"> <meta name="twitter:title" content="Projets de master en commande des éoliennes | Moein Sarbandi"> <meta name="twitter:description" content="Projets de master, en cours et terminés, en automatique et en énergie éolienne."> <meta name="twitter:image" content="https://moeinsarbandi.github.io/assets/img/academic-preview.jpg"> <meta name="twitter:image:alt" content="Moein Sarbandi, chercheur en automatique à Centrale Nantes et au LS2N"> <script type="application/ld+json">
+    {
+        "author":
+        {
+            "@type": "Person",
+            "name": "Moein Sarbandi"
+        },
+        "url": "https://moeinsarbandi.github.io/fr/projets/",
+        
+        "inLanguage": "fr",
+        
+        "@type": "WebSite",
+        "description": "Projets de master, en cours et terminés, en automatique et en énergie éolienne.",
+        "headline": "Projets de master en commande des éoliennes | Moein Sarbandi",
+        
+        "sameAs": ["https://github.com/MoeinSarbandi","https://www.linkedin.com/in/moein-sarbandi-2a3310252","https://orcid.org/0000-0002-9936-5792","https://scholar.google.com/citations?user=gKYz7bcAAAAJ","https://dblp.org/pid/411/9689.html"],
+        
+        "name": "Moein Sarbandi",
+        "@context": "https://schema.org"
+    }
+  </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/WT1.png?v=5a65270c8dd13c5a1477792a78ee62a7"> <link rel="stylesheet" href="/assets/css/main.css?v=f0b101217084a90093badfe99ff9a7d1"> <link rel="canonical" href="https://moeinsarbandi.github.io/fr/projets/"> </head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <style>
+    /* Narrow tablets: a second menu row, so that the language link is not cut off */
+    @media (min-width: 576px) and (max-width: 659.98px) {
+      .navbar-menu-list {
+        flex-wrap: wrap !important;
+      }
+    }
+  </style> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/fr/"> <span class="font-weight-bold">Moein</span> Sarbandi </a> <div class="d-flex align-items-center ml-auto d-sm-none"> <a class="nav-link" href="/projects/" lang="en" hreflang="en" title="English version" style="padding: 0.5rem; color: var(--global-text-color)">EN<span class="sr-only"> (English version)</span> </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Afficher ou masquer le menu"> <span class="sr-only">Afficher ou masquer le menu</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> </div> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/fr/">accueil </a> </li> <li class="nav-item "> <a class="nav-link" href="/fr/publications/">publications </a> </li> <li class="nav-item active"> <a class="nav-link" href="/fr/projets/">projets <span class="sr-only">(page actuelle)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/fr/enseignement/">enseignement </a> </li> <li class="nav-item "> <a class="nav-link" href="/fr/activites/">activités </a> </li> <li class="nav-item "> <a class="nav-link" href="/fr/galerie/">galerie </a> </li> <li class="nav-item "> <a class="nav-link" href="/fr/cv/">CV </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Rechercher" aria-label="Ouvrir la recherche"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="nav-item d-none d-sm-block"> <a class="nav-link" href="/projects/" lang="en" hreflang="en" title="English version" style="padding: 0.5rem; color: var(--global-text-color)">EN<span class="sr-only"> (English version)</span> </a> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">projets</h1> <p class="post-description">Projets de master, en cours et terminés, en automatique et en énergie éolienne.</p> </header> <article> <p>J’encadre des projets d’étudiants à l’intersection de la commande non linéaire, des méthodes basées sur les données, de la commande par apprentissage et des éoliennes flottantes en mer. Depuis 2025, j’ai encadré 7 projets de recherche du master EU-CORE (15 étudiants au total), dont 5 sont en cours en 2026-2027. Les sujets ci-dessous associent une question de recherche claire à des simulations ou à des analyses de données reproductibles.</p> <h2 id="projets-en-cours">Projets en cours</h2> <p>Les sujets suivants ont été attribués à des étudiants du master EU-CORE. Chaque projet commence par une étude ciblée et réalisable, puis propose des extensions de recherche facultatives aux étudiants qui avancent bien.</p> <div class="student-opportunities"> <article class="student-opportunity"> <div class="student-opportunity-meta"> <span>Projet 01</span> <span>Attribué · Master EU-CORE</span> </div> <a class="student-opportunity-image-link" href="/fr/projets/commande-basee-donnees/" aria-label="Voir Commande basée sur les données pour une éolienne, à partir d’un modèle linéaire"> <img class="student-opportunity-image" src="/assets/img/student-projects/data-driven-control.webp" alt="Commande basée sur les données pour une éolienne, à partir d’un modèle linéaire" loading="lazy"> </a> <h3><a href="/fr/projets/commande-basee-donnees/">Commande basée sur les données pour une éolienne, à partir d’un modèle linéaire</a></h3> <p>Comparer, sur un cas test réaliste d’éolienne, des lois de commande modernes basées sur les données.</p> <p class="student-opportunity-students"><strong>Étudiants :</strong> Shabir Ahmad Niazi et Sahil Nesar</p> <div class="student-opportunity-topics" aria-label="Thèmes du projet"> <span>Commande basée sur les données</span><span>DeePC</span><span>Commande robuste</span><span>OpenFAST</span> </div> <a class="student-opportunity-link" href="/fr/projets/commande-basee-donnees/"> Voir le détail du projet <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> </a> </article> <article class="student-opportunity"> <div class="student-opportunity-meta"> <span>Projet 02</span> <span>Attribué · Master EU-CORE</span> </div> <a class="student-opportunity-image-link" href="/fr/projets/nn-ismc/" aria-label="Voir Amélioration de la commande adaptative par modes glissants intégraux à base de réseaux de neurones pour les éoliennes flottantes"> <img class="student-opportunity-image" src="/assets/img/student-projects/neural-network-control.webp" alt="Amélioration de la commande adaptative par modes glissants intégraux à base de réseaux de neurones pour les éoliennes flottantes" loading="lazy"> </a> <h3><a href="/fr/projets/nn-ismc/">Amélioration de la commande adaptative par modes glissants intégraux à base de réseaux de neurones pour les éoliennes flottantes</a></h3> <p>Améliorer une loi existante de commande robuste par apprentissage, à l’aide de données OpenFAST et d’un apprentissage hybride, hors ligne et en ligne.</p> <p class="student-opportunity-students"><strong>Étudiants :</strong> Faten Jarrar et Aria Fatemi</p> <div class="student-opportunity-topics" aria-label="Thèmes du projet"> <span>Commande par modes glissants</span><span>Réseaux de neurones</span><span>Commande adaptative</span><span>OpenFAST</span> </div> <a class="student-opportunity-link" href="/fr/projets/nn-ismc/"> Voir le détail du projet <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> </a> </article> <article class="student-opportunity"> <div class="student-opportunity-meta"> <span>Projet 03</span> <span>Attribué · Master EU-CORE</span> </div> <a class="student-opportunity-image-link" href="/fr/projets/koopman/" aria-label="Voir De la linéarisation locale aux modèles de Koopman pour les éoliennes"> <img class="student-opportunity-image" src="/assets/img/student-projects/koopman-modeling.webp" alt="De la linéarisation locale aux modèles de Koopman pour les éoliennes" loading="lazy"> </a> <h3><a href="/fr/projets/koopman/">De la linéarisation locale aux modèles de Koopman pour les éoliennes</a></h3> <p>Comparer la linéarisation locale classique à la DMDc et à l’EDMD dans différentes conditions de fonctionnement.</p> <p class="student-opportunity-students"><strong>Étudiants :</strong> Mritunjoy MOHANTA et Adrian Willian Frasson</p> <div class="student-opportunity-topics" aria-label="Thèmes du projet"> <span>Opérateur de Koopman</span><span>DMDc</span><span>EDMD</span><span>Identification des systèmes</span> </div> <a class="student-opportunity-link" href="/fr/projets/koopman/"> Voir le détail du projet <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> </a> </article> <article class="student-opportunity"> <div class="student-opportunity-meta"> <span>Projet 04</span> <span>Attribué · Master EU-CORE</span> </div> <a class="student-opportunity-image-link" href="/fr/projets/lidar/" aria-label="Voir Mesure anticipée du vent par LiDAR et commande des éoliennes"> <img class="student-opportunity-image" src="/assets/img/student-projects/lidar-wind-preview.webp" alt="Mesure anticipée du vent par LiDAR et commande des éoliennes" loading="lazy"> </a> <h3><a href="/fr/projets/lidar/">Mesure anticipée du vent par LiDAR et commande des éoliennes</a></h3> <p>Reconstruire un signal d’anticipation du vent à partir de données LiDAR réelles et en évaluer la qualité ; en option, explorer une commande anticipative (feedforward).</p> <p class="student-opportunity-students"><strong>Étudiants :</strong> Muhammad Sohail Ashraf et Ahmed Kazmi</p> <div class="student-opportunity-topics" aria-label="Thèmes du projet"> <span>LiDAR</span><span>Estimation du vent</span><span>Commande anticipative</span><span>Traitement du signal</span> </div> <a class="student-opportunity-link" href="/fr/projets/lidar/"> Voir le détail du projet <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> </a> </article> <article class="student-opportunity"> <div class="student-opportunity-meta"> <span>Projet 05</span> <span>Attribué · Master EU-CORE</span> </div> <a class="student-opportunity-image-link" href="/fr/projets/bews/" aria-label="Voir Estimation de la vitesse effective du vent au niveau de chaque pale d’une éolienne"> <img class="student-opportunity-image" src="/assets/img/student-projects/blade-wind-estimation.webp" alt="Estimation de la vitesse effective du vent au niveau de chaque pale d’une éolienne" loading="lazy"> </a> <h3><a href="/fr/projets/bews/">Estimation de la vitesse effective du vent au niveau de chaque pale d’une éolienne</a></h3> <p>Étendre l’estimation de la vitesse effective du vent, du rotor à chacune des pales.</p> <p class="student-opportunity-students"><strong>Étudiants :</strong> Mohd Abddullah Khan et Mohammed Al-Hadi</p> <div class="student-opportunity-topics" aria-label="Thèmes du projet"> <span>Estimation du vent</span><span>Observateurs</span><span>Commande individuelle du calage des pales</span><span>OpenFAST</span> </div> <a class="student-opportunity-link" href="/fr/projets/bews/"> Voir le détail du projet <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> </a> </article> </div> <h2 id="projets-terminés">Projets terminés</h2> <p>Ces projets ont été réalisés par des étudiants du master européen EU-CORE à Centrale Nantes.</p> <div class="student-opportunities"> <article class="student-opportunity"> <div class="student-opportunity-meta"> <span>Terminé · 2025</span> <span>Master EU-CORE</span> </div> <a class="student-opportunity-image-link" href="/fr/projets/estimation-rews/" aria-label="Voir Lois à gain adaptatif pour l’estimation de la vitesse effective du vent au niveau du rotor"> <img class="student-opportunity-image" src="/assets/img/student-projects/completed-rews-estimator.webp" alt="Lois à gain adaptatif pour l’estimation de la vitesse effective du vent au niveau du rotor" loading="lazy"> </a> <h3><a href="/fr/projets/estimation-rews/">Lois à gain adaptatif pour l’estimation de la vitesse effective du vent au niveau du rotor</a></h3> <p>Comparaison d’observateurs par modes glissants à gain adaptatif pour l’estimation de la vitesse effective du vent au niveau du rotor.</p> <p class="student-opportunity-students"><strong>Étudiants :</strong> Adham Ahmed et Reza Azizollahi</p> <div class="student-opportunity-topics" aria-label="Thèmes du projet"> <span>Gain adaptatif</span><span>Observateurs par modes glissants</span><span>Estimation du vent</span><span>OpenFAST</span> </div> <a class="student-opportunity-link" href="/fr/projets/estimation-rews/"> Voir le détail du projet <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> </a> </article> <article class="student-opportunity"> <div class="student-opportunity-meta"> <span>Terminé · 2025</span> <span>Master EU-CORE</span> </div> <a class="student-opportunity-image-link" href="/fr/projets/approximation-cp/" aria-label="Voir Approximation du coefficient de puissance d’éoliennes flottantes à partir de données"> <img class="student-opportunity-image" src="/assets/img/student-projects/completed-cp-approximation.webp" alt="Approximation du coefficient de puissance d’éoliennes flottantes à partir de données" loading="lazy"> </a> <h3><a href="/fr/projets/approximation-cp/">Approximation du coefficient de puissance d’éoliennes flottantes à partir de données</a></h3> <p>Apprentissage de modèles du coefficient de puissance d’une éolienne à partir de données de simulation, par des techniques de régression.</p> <p class="student-opportunity-students"><strong>Étudiants :</strong> Akbar Zai Jalil, Alam Sameer et Adnan Nasir Isa</p> <div class="student-opportunity-topics" aria-label="Thèmes du projet"> <span>Coefficient de puissance</span><span>Modélisation basée sur les données</span><span>Régression</span><span>OpenFAST</span> </div> <a class="student-opportunity-link" href="/fr/projets/approximation-cp/"> Voir le détail du projet <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> </a> </article> </div> <style>
+  .student-opportunities {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.25rem 0 2rem;
+  }
+
+  .student-opportunity {
+    display: flex;
+    flex-direction: column;
+    padding: 1.35rem;
+    border: 1px solid var(--global-divider-color, #d7d7d7);
+    border-radius: 0.85rem;
+    background: var(--global-bg-color, #fff);
+    box-shadow: 0 0.45rem 1.3rem rgba(0, 0, 0, 0.045);
+  }
+
+  .student-opportunity-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.4rem 0.8rem;
+    margin-bottom: 0.65rem;
+    color: var(--global-theme-color, #b509ac);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .student-opportunity-image-link {
+    display: block;
+    margin-bottom: 0.9rem;
+  }
+
+  .student-opportunity-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    border-radius: 0.5rem;
+  }
+
+  .student-opportunity h3 {
+    margin: 0 0 0.65rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .student-opportunity p {
+    margin-bottom: 0.9rem;
+    color: var(--global-text-color-light, #555);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .student-opportunity-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: auto 0 1rem;
+  }
+
+  .student-opportunity-topics span {
+    padding: 0.22rem 0.52rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--global-theme-color, #b509ac) 9%, var(--global-bg-color, #fff));
+    color: var(--global-text-color-light, #555);
+    font-size: 0.72rem;
+  }
+
+  .student-opportunity-link {
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .student-opportunity-link i {
+    margin-left: 0.25rem;
+    font-size: 0.72rem;
+    transition: transform 150ms ease;
+  }
+
+  .student-opportunity-link:hover i {
+    transform: translateX(0.18rem);
+  }
+
+  @media (max-width: 760px) {
+    .student-opportunities {
+      grid-template-columns: 1fr;
+    }
+  }
+</style> </article> </div> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © 2026 Moein Sarbandi. Doctorant en automatique · <a href="https://www.ls2n.fr" target="_blank" rel="external nofollow noopener">LS2N</a> / <a href="https://www.ec-nantes.fr" target="_blank" rel="external nofollow noopener">Centrale Nantes</a>, France. Dernière mise à jour : 31 décembre 2026. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-1RQ0N0GCQD"></script> <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+  gtag("config", "G-1RQ0N0GCQD");
+</script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Rechercher sur le site"> <div class="search-help" slot="footer"> <span><kbd>Entrée</kbd> ouvrir</span> <span><kbd>↑</kbd> <kbd>↓</kbd> parcourir</span> <span><kbd>Échap</kbd> fermer</span> </div> </ninja-keys> <style>
+  .search-help {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    padding: 0.55rem 1rem;
+    border-top: 1px solid var(--global-divider-color);
+    color: var(--global-text-color-light);
+    font-size: 0.75rem;
+  }
+</style> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+  (() => {
+    const openPage = (url) => () => {
+      window.location.href = url;
+    };
+    const openTab = (url) => () => {
+      window.open(url, "_blank");
+    };
+
+    document.querySelector("ninja-keys").data = [
+      
+      
+        
+        {
+          id: "nav-1",
+          title: "accueil",
+          description: "accueil Moein Sarbandi, doctorant MSCA en automatique a Centrale Nantes et au LS2N : commande basee sur les donnees, modes glissants, algorithmes de super-twisting et eoliennes flottantes. ",
+          section: "Navigation",
+          handler: openPage("/fr/"),
+        },
+      
+        
+        {
+          id: "nav-2",
+          title: "publications",
+          description: "publications Articles de revues, communications en conference et manuscrits en cours d evaluation, en automatique et en energie eolienne.",
+          section: "Navigation",
+          handler: openPage("/fr/publications/"),
+        },
+      
+        
+        {
+          id: "nav-3",
+          title: "projets",
+          description: "projets Projets de master, en cours et termines, en automatique et en energie eolienne.",
+          section: "Navigation",
+          handler: openPage("/fr/projets/"),
+        },
+      
+        
+        {
+          id: "nav-4",
+          title: "enseignement",
+          description: "enseignement Cours, travaux pratiques, encadrement et supports pedagogiques en automatique.",
+          section: "Navigation",
+          handler: openPage("/fr/enseignement/"),
+        },
+      
+        
+        {
+          id: "nav-5",
+          title: "activités",
+          description: "activites Evaluation d articles, exposes invites et presentations en conference.",
+          section: "Navigation",
+          handler: openPage("/fr/activites/"),
+        },
+      
+        
+        {
+          id: "nav-6",
+          title: "galerie",
+          description: "galerie Moments choisis de conferences, d ateliers, de sejours de recherche et de la vie scientifique.",
+          section: "Navigation",
+          handler: openPage("/fr/galerie/"),
+        },
+      
+        
+        {
+          id: "nav-7",
+          title: "CV",
+          description: "CV Curriculum vitae scientifique : recherche, publications, enseignement, activites scientifiques et distinctions.",
+          section: "Navigation",
+          handler: openPage("/fr/cv/"),
+        },
+      
+      
+        
+        
+        {
+          id: "projet-1",
+          title: "Estimation de la vitesse effective du vent au niveau de chaque pale d’une éolienne",
+          description: "Estimation de la vitesse effective du vent au niveau de chaque pale d une eolienne Etendre l estimation de la vitesse effective du vent, du rotor a chacune des pales.",
+          section: "Projets",
+          handler: openPage("/fr/projets/bews/"),
+        },
+      
+        
+        
+        {
+          id: "projet-2",
+          title: "Commande basée sur les données pour une éolienne, à partir d’un modèle linéaire",
+          description: "Commande basee sur les donnees pour une eolienne, a partir d un modele lineaire Comparer, sur un cas test realiste d eolienne, des lois de commande modernes basees sur les donnees.",
+          section: "Projets",
+          handler: openPage("/fr/projets/commande-basee-donnees/"),
+        },
+      
+        
+        
+        {
+          id: "projet-3",
+          title: "De la linéarisation locale aux modèles de Koopman pour les éoliennes",
+          description: "De la linearisation locale aux modeles de Koopman pour les eoliennes Comparer la linearisation locale classique a la DMDc et a l EDMD dans differentes conditions de fonctionnement.",
+          section: "Projets",
+          handler: openPage("/fr/projets/koopman/"),
+        },
+      
+        
+        
+        {
+          id: "projet-4",
+          title: "Mesure anticipée du vent par LiDAR et commande des éoliennes",
+          description: "Mesure anticipee du vent par LiDAR et commande des eoliennes Reconstruire un signal d anticipation du vent a partir de donnees LiDAR reelles et en evaluer la qualite ; en option, explorer une commande anticipative (feedforward).",
+          section: "Projets",
+          handler: openPage("/fr/projets/lidar/"),
+        },
+      
+        
+        
+        {
+          id: "projet-5",
+          title: "Amélioration de la commande adaptative par modes glissants intégraux à base de réseaux de neurones pour les éoliennes flottantes",
+          description: "Amelioration de la commande adaptative par modes glissants integraux a base de reseaux de neurones pour les eoliennes flottantes Ameliorer une loi existante de commande robuste par apprentissage, a l aide de donnees OpenFAST et d un apprentissage hybride, hors ligne et en ligne.",
+          section: "Projets",
+          handler: openPage("/fr/projets/nn-ismc/"),
+        },
+      
+        
+        
+        {
+          id: "projet-6",
+          title: "Approximation du coefficient de puissance d’éoliennes flottantes à partir de données",
+          description: "Approximation du coefficient de puissance d eoliennes flottantes a partir de donnees Projet du master EU-CORE comparant des modeles de regression bases sur les donnees pour estimer le coefficient de puissance aerodynamique d une eolienne flottante.",
+          section: "Projets",
+          handler: openPage("/fr/projets/approximation-cp/"),
+        },
+      
+        
+        
+        {
+          id: "projet-7",
+          title: "Lois à gain adaptatif pour l’estimation de la vitesse effective du vent au niveau du rotor",
+          description: "Lois a gain adaptatif pour l estimation de la vitesse effective du vent au niveau du rotor Projet du master EU-CORE comparant des observateurs par modes glissants a gain adaptatif pour estimer la vitesse effective du vent au niveau du rotor d une eolienne flottante.",
+          section: "Projets",
+          handler: openPage("/fr/projets/estimation-rews/"),
+        },
+      
+      
+        
+        
+        {
+          id: "cours-1",
+          title: "NOLCO 2026 : cours et travaux pratiques de commande non linéaire des éoliennes",
+          description: "NOLCO 2026 : cours et travaux pratiques de commande non lineaire des eoliennes Cours et travaux pratiques sur la synthese de lois de commande non lineaires pour les eoliennes a vitesse variable, dans le master EU-CORE.",
+          section: "Enseignement",
+          handler: openPage("/fr/enseignement/nolco-2026/"),
+        },
+      
+        
+        
+        {
+          id: "cours-2",
+          title: "NOLCO 2025 : travaux pratiques de commande non linéaire des éoliennes",
+          description: "NOLCO 2025 : travaux pratiques de commande non lineaire des eoliennes Travaux pratiques en deux parties sur la synthese de lois de commande non lineaires pour les eoliennes a vitesse variable : commande aerodynamique (couple et calage des pales) et commande electrique de la generatrice synchrone a aimants permanents (PMSG), de la linearisation par bouclage aux modes glissants et aux algorithmes de super-twisting.",
+          section: "Enseignement",
+          handler: openPage("/fr/enseignement/nolco-2025/"),
+        },
+      
+        
+        
+        {
+          id: "cours-3",
+          title: "Commande optimale",
+          description: "Commande optimale Cours de niveau master sur la theorie de la commande optimale : programmation dynamique, principe du minimum de Pontriaguine et methodes lineaires quadratiques, avec des devoirs et un projet final.",
+          section: "Enseignement",
+          handler: openPage("/fr/enseignement/commande-optimale/"),
+        },
+      
+        
+        
+        {
+          id: "cours-4",
+          title: "SIMUS : introduction à MATLAB et Simulink",
+          description: "SIMUS : introduction a MATLAB et Simulink Introduction pratique a MATLAB et Simulink pour la simulation et la commande de systemes dynamiques, des modeles d etat lineaires a la commande non lineaire et a la synthese d observateurs.",
+          section: "Enseignement",
+          handler: openPage("/fr/enseignement/simus/"),
+        },
+      
+        
+        
+        {
+          id: "cours-5",
+          title: "Identification des systèmes",
+          description: "Identification des systemes Appui a l enseignement de l identification des systemes, en licence et en master : participation a l animation des cours, conception et correction des devoirs, gestion du site web du cours.",
+          section: "Enseignement",
+          handler: openPage("/fr/enseignement/identification-des-systemes/"),
+        },
+      
+      
+      
+        
+          
+          {
+            id: "actualite-1",
+            title: "Début de l’encadrement de cinq projets du master EU-CORE sur la commande des...",
+            description: "Debut de l encadrement de cinq projets du master EU-CORE sur la commande des eoliennes, l estimation et les methodes basees sur les donnees. Projets.",
+            section: "Actualités",
+            handler: openPage("/fr/actualites/"),
+          },
+        
+      
+        
+          
+          {
+            id: "actualite-2",
+            title: "Séjour de recherche DENSE à la Cyprus University of Technology.",
+            description: "Sejour de recherche DENSE a la Cyprus University of Technology.",
+            section: "Actualités",
+            handler: openPage("/fr/actualites/"),
+          },
+        
+      
+        
+          
+          {
+            id: "actualite-3",
+            title: "Visite de l’Electricity Authority of Cyprus, l’entreprise publique d’électricité de Chypre, dans le...",
+            description: "Visite de l Electricity Authority of Cyprus, l entreprise publique d electricite de Chypre, dans le cadre du sejour de recherche DENSE. Galerie.",
+            section: "Actualités",
+            handler: openPage("/fr/actualites/"),
+          },
+        
+      
+        
+          
+          {
+            id: "actualite-4",
+            title: "Présentation de travaux sur la commande des éoliennes flottantes dans la session spéciale...",
+            description: "Presentation de travaux sur la commande des eoliennes flottantes dans la session speciale DENSE de la conference MEDPOWER 2026, a Paphos (Chypre).",
+            section: "Actualités",
+            handler: openPage("/fr/actualites/"),
+          },
+        
+      
+        
+          
+          {
+            id: "actualite-5",
+            title: "Participation à l’atelier DENSE accueilli par ENERTRAG à Berlin et dans l’Uckermark (Allemagne) :...",
+            description: "Participation a l atelier DENSE accueilli par ENERTRAG a Berlin et dans l Uckermark (Allemagne) : formation au langage F#, visites d installations energetiques et sessions sur la pratique et les metiers de la recherche. Galerie.",
+            section: "Actualités",
+            handler: openPage("/fr/actualites/"),
+          },
+        
+      
+        
+          
+          {
+            id: "actualite-6",
+            title: "Séminaire donné au sein de l’équipe CODEx, à Centrale Nantes, sur la commande...",
+            description: "Seminaire donne au sein de l equipe CODEx, a Centrale Nantes, sur la commande par modes glissants basee sur les donnees. Exposes.",
+            section: "Actualités",
+            handler: openPage("/fr/actualites/"),
+          },
+        
+      
+        
+          
+          {
+            id: "actualite-7",
+            title: "Présentation, lors du Congrès mondial de l’IFAC à Busan (Corée du Sud), d’une...",
+            description: "Presentation, lors du Congres mondial de l IFAC a Busan (Coree du Sud), d une commande robuste utilisant un observateur de la vitesse du vent.",
+            section: "Actualités",
+            handler: openPage("/fr/actualites/"),
+          },
+        
+      
+        
+          
+          {
+            id: "actualite-8",
+            title: "Communication cosignée à VSS 2026 sur les observateurs adaptatifs par modes glissants ; nos...",
+            description: "Communication cosignee a VSS 2026 sur les observateurs adaptatifs par modes glissants ; nos travaux communs sur les modes glissants assistes par reseaux de neurones ont egalement ete mis en avant lors d une conference pleniere. Galerie.",
+            section: "Actualités",
+            handler: openPage("/fr/actualites/"),
+          },
+        
+      
+        
+          
+          {
+            id: "actualite-9",
+            title: "Publication, dans Wind Energy Science, de notre étude sur l’estimation de la vitesse...",
+            description: "Publication, dans Wind Energy Science, de notre etude sur l estimation de la vitesse du vent.",
+            section: "Actualités",
+            handler: openPage("/fr/actualites/"),
+          },
+        
+      
+        
+          
+          {
+            id: "actualite-10",
+            title: "Présentation, lors de TORQUE 2026 à Bruges (Belgique), de nos travaux sur la...",
+            description: "Presentation, lors de TORQUE 2026 a Bruges (Belgique), de nos travaux sur la commande des eoliennes flottantes en mer par CLF-QP et super-twisting adaptatif.",
+            section: "Actualités",
+            handler: openPage("/fr/actualites/"),
+          },
+        
+      
+        
+          
+          {
+            id: "actualite-11",
+            title: "Publication, dans Journal of Physics: Conference Series, de notre article TORQUE 2026 sur...",
+            description: "Publication, dans Journal of Physics: Conference Series, de notre article TORQUE 2026 sur la commande des eoliennes flottantes en mer.",
+            section: "Actualités",
+            handler: openPage("/fr/actualites/"),
+          },
+        
+      
+        
+          
+          {
+            id: "actualite-12",
+            title: "Présentation de l’avancement de mes travaux lors du premier atelier thématique DENSE, à...",
+            description: "Presentation de l avancement de mes travaux lors du premier atelier thematique DENSE, a l Universite de Manchester (Royaume-Uni). Galerie.",
+            section: "Actualités",
+            handler: openPage("/fr/actualites/"),
+          },
+        
+      
+        
+          
+          {
+            id: "actualite-13",
+            title: "Formation doctorale EECI sur la commande prédictive (MPC) non linéaire et basée sur...",
+            description: "Formation doctorale EECI sur la commande predictive (MPC) non lineaire et basee sur les donnees, suivie a CentraleSupelec, Paris-Saclay.",
+            section: "Actualités",
+            handler: openPage("/fr/actualites/"),
+          },
+        
+      
+        
+          
+          {
+            id: "actualite-14",
+            title: "Présentation de travaux sur l’estimation de la vitesse du vent par modes glissants...",
+            description: "Presentation de travaux sur l estimation de la vitesse du vent par modes glissants aux Journees scientifiques de l eolien, a Marseille. Galerie.",
+            section: "Actualités",
+            handler: openPage("/fr/actualites/"),
+          },
+        
+      
+        
+          
+          {
+            id: "actualite-15",
+            title: "Exposé sur l’application aux éoliennes de la commande basée sur les données, lors...",
+            description: "Expose sur l application aux eoliennes de la commande basee sur les donnees, lors de l ecole d hiver EU-CORE 2026, a Centrale Nantes.",
+            section: "Actualités",
+            handler: openPage("/fr/actualites/"),
+          },
+        
+      
+        
+          
+          {
+            id: "actualite-16",
+            title: "Parution, dans Journal of Ocean Engineering and Marine Energy, de notre article sur...",
+            description: "Parution, dans Journal of Ocean Engineering and Marine Energy, de notre article sur la commande predictive robuste (tube MPC) du forage en mer a pression controlee.",
+            section: "Actualités",
+            handler: openPage("/fr/actualites/"),
+          },
+        
+      
+        
+          
+          {
+            id: "actualite-17",
+            title: "Exposé invité sur la commande par modes glissants basée sur les données pour...",
+            description: "Expose invite sur la commande par modes glissants basee sur les donnees pour les eoliennes flottantes en mer, lors de l atelier du GDR MACS, a Toulouse.",
+            section: "Actualités",
+            handler: openPage("/fr/actualites/"),
+          },
+        
+      
+        
+          
+          {
+            id: "actualite-18",
+            title: "Participation à l’atelier DENSE et au 19e symposium international DHC (réseaux de chaleur...",
+            description: "Participation a l atelier DENSE et au 19e symposium international DHC (reseaux de chaleur et de froid) a EnergyVille, a Genk (Belgique). Galerie.",
+            section: "Actualités",
+            handler: openPage("/fr/actualites/"),
+          },
+        
+      
+        
+          
+          {
+            id: "actualite-19",
+            title: "Début de mes enseignements à Centrale Nantes : MATLAB/Simulink (SIMUS) et travaux pratiques de...",
+            description: "Debut de mes enseignements a Centrale Nantes : MATLAB/Simulink (SIMUS) et travaux pratiques de commande non lineaire des eoliennes (NOLCO). Enseignement.",
+            section: "Actualités",
+            handler: openPage("/fr/actualites/"),
+          },
+        
+      
+        
+          
+          {
+            id: "actualite-20",
+            title: "Parution, dans International Journal of Dynamics and Control, de notre article sur la...",
+            description: "Parution, dans International Journal of Dynamics and Control, de notre article sur la commande PI sans modele d une colonne de distillation.",
+            section: "Actualités",
+            handler: openPage("/fr/actualites/"),
+          },
+        
+      
+        
+          
+          {
+            id: "actualite-21",
+            title: "Participation à l’organisation de WESC 2025 à Nantes et présentation d’une commande robuste...",
+            description: "Participation a l organisation de WESC 2025 a Nantes et presentation d une commande robuste par super-twisting adaptatif pour les eoliennes flottantes. Galerie.",
+            section: "Actualités",
+            handler: openPage("/fr/actualites/"),
+          },
+        
+      
+        
+          
+          {
+            id: "actualite-22",
+            title: "Séjour de recherche DENSE consacré à la commande basée sur les données, à...",
+            description: "Sejour de recherche DENSE consacre a la commande basee sur les donnees, a la BTU Cottbus-Senftenberg (Allemagne). Galerie.",
+            section: "Actualités",
+            handler: openPage("/fr/actualites/"),
+          },
+        
+      
+        
+          
+          {
+            id: "actualite-23",
+            title: "Tutoriel sur OpenFAST avec MATLAB/Simulink pour les nouveaux étudiants du master EU-CORE. Exposés....",
+            description: "Tutoriel sur OpenFAST avec MATLAB/Simulink pour les nouveaux etudiants du master EU-CORE. Exposes.",
+            section: "Actualités",
+            handler: openPage("/fr/actualites/"),
+          },
+        
+      
+        
+          
+          {
+            id: "actualite-24",
+            title: "Deux communications cosignées à la conférence MED 2025, sur la commande des éoliennes...",
+            description: "Deux communications cosignees a la conference MED 2025, sur la commande des eoliennes flottantes par super-twisting adaptatif et par super-twisting predictif.",
+            section: "Actualités",
+            handler: openPage("/fr/actualites/"),
+          },
+        
+      
+        
+          
+          {
+            id: "actualite-25",
+            title: "Début de l’encadrement de projets de recherche d’étudiants du master EU-CORE à Centrale...",
+            description: "Debut de l encadrement de projets de recherche d etudiants du master EU-CORE a Centrale Nantes. Projets.",
+            section: "Actualités",
+            handler: openPage("/fr/actualites/"),
+          },
+        
+      
+        
+          
+          {
+            id: "actualite-26",
+            title: "Participation à la réunion d’accueil du réseau DENSE, à la BTU Cottbus-Senftenberg et...",
+            description: "Participation a la reunion d accueil du reseau DENSE, a la BTU Cottbus-Senftenberg et au Fraunhofer IEG (Allemagne). Galerie.",
+            section: "Actualités",
+            handler: openPage("/fr/actualites/"),
+          },
+        
+      
+        
+          
+          {
+            id: "actualite-27",
+            title: "Début de ma thèse de doctorat en automatique à Centrale Nantes et au...",
+            description: "Debut de ma these de doctorat en automatique a Centrale Nantes et au LS2N, en tant que doctorant Marie Sklodowska-Curie du reseau doctoral DENSE.",
+            section: "Actualités",
+            handler: openPage("/fr/actualites/"),
+          },
+        
+      
+        
+          
+          {
+            id: "actualite-28",
+            title: "Parution, dans Wind Engineering, de notre étude de l’impact de la précision des...",
+            description: "Parution, dans Wind Engineering, de notre etude de l impact de la precision des capteurs sur la puissance produite par une eolienne.",
+            section: "Actualités",
+            handler: openPage("/fr/actualites/"),
+          },
+        
+      
+      
+      
+        { id: "profil-courriel", title: "Courriel", description: "email mail contact", section: "Profils", handler: openTab("mailto:%6D%6F%65%69%6E.%73%61%72%62%61%6E%64%69@%65%63-%6E%61%6E%74%65%73.%66%72") },
+      
+      
+        { id: "profil-github", title: "GitHub", section: "Profils", handler: openTab("https://github.com/MoeinSarbandi") },
+      
+      
+        { id: "profil-linkedin", title: "LinkedIn", section: "Profils", handler: openTab("https://www.linkedin.com/in/moein-sarbandi-2a3310252") },
+      
+      
+        { id: "profil-orcid", title: "ORCID", section: "Profils", handler: openTab("https://orcid.org/0000-0002-9936-5792") },
+      
+      
+        { id: "profil-scholar", title: "Google Scholar", section: "Profils", handler: openTab("https://scholar.google.com/citations?user=gKYz7bcAAAAJ") },
+      
+      
+        { id: "profil-dblp", title: "DBLP", section: "Profils", handler: openTab("https://dblp.org/pid/411/9689.html") },
+      
+    ];
+  })();
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>

@@ -416,10 +416,13 @@
 .passport .lg {
   position: absolute;
   left: 30px;
+  right: 30px;
   bottom: 42px;
   display: flex;
-  gap: 22px;
+  flex-wrap: wrap;
+  gap: 8px 22px;
   font: 500 17px/1 var(--cond);
+  white-space: nowrap;
 }
 .passport .lg span::before {
   content: "";
@@ -563,6 +566,7 @@
 .passport .sum div {
   display: flex;
   flex-direction: column-reverse;
+  justify-content: flex-end;
 }
 .passport .sum dd {
   font: 600 58px/1 var(--cond);
