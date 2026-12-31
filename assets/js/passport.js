@@ -1,10 +1,20 @@
 // Research passport for the gallery page. No dependencies.
 // To add a trip: append one entry to TRIPS. Its `id` is the event id in _data/gallery.yml (or "" if there is none).
+// The text here is English. The French page uses the same script, with its text from _data/passport_fr.yml.
 (() => {
   const root = document.getElementById("passport");
   if (!root) return;
   const base = root.dataset.images || "";
   const gallery = root.dataset.gallery || "";
+  // French page only: tr() gives the French version of a text, or the text itself if there is none ({n} is any number).
+  const french = document.getElementById("passport-text");
+  const words = (french && JSON.parse(french.textContent)) || {};
+  const tr = (s) => {
+    if (words[s]) return words[s];
+    const n = String(s).match(/\d+/g) || [];
+    const q = words[String(s).replace(/\d+/g, "{n}")];
+    return q ? q.replace(/\{n\}/g, () => n.shift()) : s;
+  };
   const W = 420;
   const H = 596;
   const INK = { conference: "#1b4790", visit: "#a62d1c", workshop: "#5d3587", talk: "#08614f", course: "#85540a", seminar: "#22566b" };
@@ -236,7 +246,7 @@
       "cyprus-research-visit-2026",
       "2026-cyprus-research-visit/06-limassol-waterfront.jpg",
     ],
-  ];
+  ].map((t) => t.map(tr));
 
   // Linocut scenes: p = paper fill, i = ink fill, l = paper line, k = ink line. Ground line is y = 30.
   const many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
@@ -398,13 +408,14 @@
         : `<circle cx="-70" cy="3" r="3" fill="currentColor"/><circle cx="70" cy="3" r="3" fill="currentColor"/>`) +
       scene(t[10], '<circle r="52"/>', "translate(0 -17) scale(.84)") +
       `<path d="M-60 6H60V24H-60Z" fill="${PAPER}" stroke="currentColor" stroke-width="1.6"/>${txt(0, 20.5, 16, t[5], { w: 700, s: 0.6 })}` +
-      txt(0, 37.5, 12, t[7], { f: PAPER, s: 0.2 })
+      txt(0, 37.5, 12, t[7], { f: PAPER, s: 0.2, fit: t[7].length > 14 ? 69 : 0 })
     );
   }
   function visa(t) {
+    const long = t[1].length > 16;
     return (
       `<g fill="none" stroke="currentColor"><rect x="-99" y="-74" width="198" height="148" rx="7" stroke-width="3"/><rect x="-93.5" y="-68.5" width="187" height="137" rx="3" stroke-width="1"/></g>` +
-      `<path d="M-93-68H93V-44H-93Z" fill="currentColor"/>${txt(-84, -50.5, 17, t[1].toUpperCase(), { a: "start", w: 700, s: 1.8, f: PAPER })}${star(82, -56, 6).replace("currentColor", PAPER)}` +
+      `<path d="M-93-68H93V-44H-93Z" fill="currentColor"/>${txt(-84, -50.5, 17, t[1].toUpperCase(), { a: "start", w: 700, s: long ? 0 : 1.8, fit: long ? 156 : 0, f: PAPER })}${star(82, -56, 6).replace("currentColor", PAPER)}` +
       scene(t[10], '<rect x="-86" y="-36" width="76" height="76"/>', "translate(-48 5) scale(.8)") +
       txt(-1, -13, 26, t[2], { a: "start", w: 700 }) +
       txt(0, 4, 13.5, t[3], { a: "start", w: 500 }) +
@@ -469,7 +480,7 @@
       }
       o += `<path d="${s}"/>`;
     }
-    const micro = "RESEARCH PASSPORT  MOEIN SARBANDI  ".repeat(5);
+    const micro = `${tr("RESEARCH PASSPORT")}  MOEIN SARBANDI  `.repeat(5);
     return `<svg class="bg" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="0">${cols.map((c, n) => `<stop offset="${n / (cols.length - 1)}" stop-color="${c}"/>`).join("")}</linearGradient></defs><rect width="${W}" height="${H}" fill="url(#${id})" opacity=".13"/><g fill="none" stroke="url(#${id})" stroke-width=".8" opacity=".5">${o}</g><text x="30" y="562" font-size="4.2" letter-spacing=".5" fill="url(#${id})" textLength="360">${micro}</text></svg>`;
   };
   const TINT = {
@@ -496,7 +507,7 @@
   const inner = (h, body) => `<div class="in"><h2>${h}</h2>${body}</div>`;
   const list = (rows, c) => `<div class="tp">${rows.map((r) => `<div style="--q:${c || r[2]}"><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join("")}</div>`;
   const in2025 = TRIPS.filter((t) => t[6].includes("2025"));
-  const summary = `<dl class="sum"><div><dt>countries</dt><dd>${new Set(in2025.map((t) => t[3])).size}</dd></div><div><dt>research visit</dt><dd>${in2025.filter((t) => t[0] === "visit").length}</dd></div><div><dt>talks given</dt><dd>${in2025.filter((t) => /presenter|speaker/i.test(t[8])).length}</dd></div></dl>`;
+  const summary = `<dl class="sum"><div><dt>countries</dt><dd>${new Set(in2025.map((t) => t[3])).size}</dd></div><div><dt>research visit</dt><dd>${in2025.filter((t) => t[0] === "visit").length}</dd></div><div><dt>talks given</dt><dd>${in2025.filter((t) => /presenter|speaker|orateur/i.test(t[8])).length}</dd></div></dl>`;
 
   const JOURNALS = [
     ["Wind Engineering", 16],
@@ -528,7 +539,7 @@
     ["MEDPOWER, Paphos", 745, 290, 1, 0, -26, "middle", "Conference, November 2026. Control of grid-connected floating turbines."],
     ["CUT, Limassol", 745, 410, 1, -22, -14, "end", "Research visit, November 2026. Data-driven control for distribution networks."],
     ["Next stop", 745, 492, 0, 0, 30, "middle", "Not decided yet."],
-  ];
+  ].map((t) => t.map(tr));
   const LINES = [
     ["#1d9e75", "Observers", "M70 290L190 170H490L610 290", 9],
     ["#d85a30", "Robust control", "M70 290H745", 11],
@@ -651,7 +662,7 @@
     ],
     [
       "grey",
-      `<svg class="map" viewBox="-210 -290 420 580" aria-hidden="true" color="#5b686c"><g transform="rotate(-8)" fill="none" stroke="currentColor" stroke-dasharray="7 7"><circle r="104" stroke-width="2.5"/><circle r="66" stroke-width="1.6"/></g><g transform="rotate(-8)">${txt(0, 0, 32, "Next stop")}${txt(0, 26, 19, "2027", { w: 500 })}</g></svg>`,
+      `<svg class="map" viewBox="-210 -290 420 580" aria-hidden="true" color="#5b686c"><g transform="rotate(-8)" fill="none" stroke="currentColor" stroke-dasharray="7 7"><circle r="104" stroke-width="2.5"/><circle r="66" stroke-width="1.6"/></g><g transform="rotate(-8)">${txt(0, 0, tr("Next stop").length > 10 ? 21 : 32, tr("Next stop"))}${txt(0, 26, 19, "2027", { w: 500 })}</g></svg>`,
     ],
   ];
   const TABS = [
@@ -663,7 +674,7 @@
     ["Teaching", 5],
     ["Route map", 6],
     ["2027", 7],
-  ];
+  ].map((t) => t.map(tr));
   const HINT = [
     "Turn the cover to open.",
     "Each shape is one kind of event.",
@@ -673,7 +684,7 @@
     "Courses and supervised projects.",
     "Click a station.",
     "Room for the next stamps.",
-  ];
+  ].map(tr);
   const N = PAGES.length / 2 + 0.5;
   const page = (n, b) => {
     const q = PAGES[n];
@@ -682,6 +693,17 @@
       : '<div class="pg b pp-cover"></div>';
   };
   root.innerHTML = `<nav class="tabs" aria-label="Passport sections">${TABS.map((t) => `<button type="button" data-g="${t[1]}">${t[0]}</button>`).join("")}</nav><div class="stage"><div class="book">${many(N, (n) => `<div class="leaf">${page(n * 2)}${page(n * 2 + 1, 1)}</div>`)}</div></div><div class="bar"><button type="button" class="ar" data-d="-1" aria-label="Previous page">‹</button><button type="button" class="zm" data-zoom>Zoom in</button><div class="cap" aria-live="polite"></div><button type="button" class="ar" data-d="1" aria-label="Next page">›</button></div>`;
+  if (french) {
+    // Headings, lists, map and buttons, then the labels for screen readers
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const text = walker.currentNode.nodeValue.trim();
+      if (text) walker.currentNode.nodeValue = walker.currentNode.nodeValue.replace(text, () => tr(text));
+    }
+    for (const name of ["aria-label", "alt"]) {
+      root.querySelectorAll(`[${name}]`).forEach((e) => e.setAttribute(name, tr(e.getAttribute(name))));
+    }
+  }
 
   const $ = (s) => root.querySelector(s);
   const $$ = (s) => [...root.querySelectorAll(s)];
@@ -707,7 +729,7 @@
     const d = el("div");
     d.append(el("b", "", head), el("span", "", text));
     if (extra && extra.link) {
-      const a = el("a", "", "See all photos");
+      const a = el("a", "", tr("See all photos"));
       a.href = extra.link;
       d.append(" ", a);
     }
@@ -732,7 +754,7 @@
     phone = w < 620;
     narrow = phone && zoom;
     root.classList.toggle("phone", phone && s > 0);
-    $("[data-zoom]").textContent = zoom ? "Two pages" : "Zoom in";
+    $("[data-zoom]").textContent = tr(zoom ? "Two pages" : "Zoom in");
     const both = Math.min(1, w / (2 * W));
     const z = narrow ? w / W : phone && s === 0 ? 0.62 : both;
     const x = narrow ? (s === 0 || side ? -W * z : 0) : (w - 2 * W * z) / 2 - (s === 0 ? (W * z) / 2 : 0);
@@ -769,7 +791,7 @@
     TABS.forEach((t, n) => t[1] <= s && (cur = n));
     $$(".tabs button").forEach((b, n) => b.setAttribute("aria-current", n === cur));
     $$(".on").forEach((q) => q.classList.remove("on"));
-    say(TABS[cur][0], HINT[s] + (phone && !zoom && s ? " Tap a page to zoom in." : ""));
+    say(TABS[cur][0], HINT[s] + (phone && !zoom && s ? ` ${tr("Tap a page to zoom in.")}` : ""));
     $$(".ar").forEach((b) => b.setAttribute("aria-disabled", b.dataset.d < 0 ? s === 0 : s === N - 1 && (!narrow || side === 1)));
     place();
   };
@@ -788,7 +810,7 @@
     e.classList.add("on");
     if (e.dataset.stop) return say(STOPS[e.dataset.stop][0], STOPS[e.dataset.stop][7]);
     const t = TRIPS[e.dataset.trip];
-    say(`${t[1]}: ${t[4]}`, `${t[2]}, ${t[3]}. ${t[6]}. ${t[8]}. ${t[9]}`, {
+    say(`${t[1]}${french ? "\u00a0" : ""}: ${t[4]}`, `${t[2]}, ${t[3]}. ${t[6]}. ${t[8]}. ${t[9]}`, {
       photo: t[12] && base + t[12],
       alt: `${t[4]}, ${t[2]}`,
       link: t[11] && `${gallery}#${t[11]}`,
