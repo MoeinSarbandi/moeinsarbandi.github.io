@@ -1,0 +1,59 @@
+---
+---
+{%- comment -%}
+French version of bib_compact.liquid (jekyll-scholar templates cannot read the page language).
+Paper titles and journal names stay in English.
+{%- endcomment -%}
+{%- assign publication_link = entry.url | default: entry.html -%}
+{%- if publication_link == blank and entry.doi -%}
+  {%- assign publication_link = entry.doi | prepend: 'https://doi.org/' -%}
+{%- endif -%}
+{%- assign venue = entry.booktitle -%}
+{%- assign venue_lang = 'en' -%}
+{%- if venue contains 'Journées' -%}
+  {%- assign venue = venue | replace: 'Scientifiques', 'scientifiques' | replace: 'Éolien', 'éolien' -%}
+  {%- assign venue_lang = 'fr' -%}
+{%- endif -%}
+<span id="{{ entry.key }}" class="pub-citation">
+  <span class="pub-marker"></span>
+  <span class="pub-authors author">
+    {%- for author in entry.author_array -%}
+      {%- unless forloop.first -%}
+        {%- if forloop.last -%}&#32;et&#32;
+        {%- else -%},&#32;
+        {%- endif -%}
+      {%- endunless -%}
+      {%- assign author_surname = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+      {%- if author_surname == 'Sarbandi' -%}
+        <strong>{{ author.first | escape }} {{ author.last | escape }}</strong>
+      {%- else -%}
+        {{ author.first | escape }} {{ author.last | escape }}
+      {%- endif -%}
+    {%- endfor -%}
+  </span>, 
+  <span class="pub-title title" lang="en">
+    {%- if publication_link != blank -%}
+      <a href="{{ publication_link }}" target="_blank" rel="noopener noreferrer">{{ entry.title }}</a>
+    {%- else -%}
+      {{ entry.title }}
+    {%- endif -%}
+  </span>, 
+  <span class="pub-venue periodical">
+    {%- if entry.type == 'article' -%}
+      <em lang="en">{{ entry.journal }}</em>
+    {%- elsif entry.type == 'inproceedings' -%}
+      <em lang="{{ venue_lang }}">{{ venue }}</em>
+    {%- elsif entry.type == 'unpublished' and entry.website_status == 'in_preparation' -%}
+      <em>manuscrit en préparation</em>
+    {%- elsif entry.type == 'unpublished' -%}
+      <em>en cours d’évaluation</em>
+    {%- elsif entry.booktitle -%}
+      <em lang="{{ venue_lang }}">{{ venue }}</em>
+    {%- elsif entry.journal -%}
+      <em lang="en">{{ entry.journal }}</em>
+    {%- endif -%}
+    {%- if entry.volume -%}, vol. {{ entry.volume }}{%- endif -%}
+    {%- if entry.number -%}, n° {{ entry.number }}{%- endif -%}
+    {%- if entry.pages -%}, p. {{ entry.pages | replace: '--', '-' | replace: '–', '-' }}{%- endif -%}
+  </span>{% if entry.year %}, {{ entry.year }}{% endif %}.
+</span>
