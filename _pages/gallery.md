@@ -10,19 +10,18 @@ images:
   photoswipe: true
 ---
 
-<div class="gallery-intro">
-  <p class="gallery-intro-kicker">Academic highlights · 2025–2026</p>
-  <p class="gallery-intro-lead">
-    Selected moments from research presentations, doctoral-network meetings, advanced courses, and international collaborations.
-    This is a visual complement to my <a href="{{ '/activities/' | relative_url }}">academic activities</a>, not a complete record.
-  </p>
-  <div class="gallery-topics" aria-label="Gallery topics">
-    <span>Conferences</span>
-    <span>Workshops</span>
-    <span>Research visits</span>
-    <span>Community</span>
-  </div>
-</div>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Marcellus&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/passport.css' | relative_url }}">
+
+<div
+  id="passport"
+  class="passport"
+  data-images="{{ '/assets/img/gallery/' | relative_url }}"
+  data-gallery=""
+  data-portrait="{{ '/assets/img/passport/portrait.webp' | relative_url }}"
+  data-open="0"
+></div>
+<script defer src="{{ '/assets/js/passport.js' | relative_url }}"></script>
 
 <nav class="gallery-year-nav" aria-label="Gallery years">
   <span>Browse by year</span>
@@ -122,47 +121,6 @@ images:
 </p>
 
 <style>
-  .gallery-intro {
-    margin: 0.75rem 0 2rem;
-    padding: clamp(1.25rem, 4vw, 2.25rem);
-    border: 1px solid color-mix(in srgb, var(--global-theme-color, #b509ac) 24%, var(--global-divider-color, #d7d7d7));
-    border-radius: 1rem;
-    background:
-      radial-gradient(circle at 92% 8%, color-mix(in srgb, var(--global-theme-color, #b509ac) 12%, transparent), transparent 34%),
-      var(--global-bg-color, #fff);
-  }
-
-  .gallery-intro-kicker {
-    margin: 0 0 0.45rem;
-    color: var(--global-theme-color, #b509ac);
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .gallery-intro-lead {
-    max-width: 48rem;
-    margin: 0;
-    font-size: clamp(1.05rem, 2vw, 1.25rem);
-    line-height: 1.65;
-  }
-
-  .gallery-topics {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 1.25rem;
-  }
-
-  .gallery-topics span {
-    padding: 0.35rem 0.7rem;
-    border: 1px solid var(--global-divider-color, #d7d7d7);
-    border-radius: 999px;
-    color: var(--global-text-color-light, #666);
-    font-size: 0.78rem;
-  }
-
   .gallery-year-nav {
     display: flex;
     align-items: center;

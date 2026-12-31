@@ -1,0 +1,573 @@
+.passport {
+  --paper: #fbf8ef;
+  --ink: #1c2a30;
+  --soft: #56646a;
+  --sea: #0d4650;
+  --deep: #08333b;
+  --cover: #561322;
+  --foil: #ffe9c9;
+  --cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+  background: var(--sea);
+  color: #fff;
+  font:
+    400 16px/1.5 Barlow,
+    Roboto,
+    sans-serif;
+}
+.passport * {
+  box-sizing: border-box;
+}
+.passport button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.passport :focus-visible {
+  outline: 3px solid #ffd166;
+  outline-offset: 2px;
+}
+.passport .tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 16px;
+  padding: 0;
+}
+.passport .tabs button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--deep);
+  font-weight: 500;
+}
+.passport .tabs button[aria-current="true"] {
+  background: var(--foil);
+  color: #3a1510;
+}
+.passport .stage {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+}
+.passport .book {
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 840px;
+  height: 596px;
+  transform-origin: 0 0;
+  perspective: 2400px;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.passport .leaf {
+  position: absolute;
+  left: 420px;
+  top: 0;
+  width: 420px;
+  height: 596px;
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.45, 0.05, 0.25, 1);
+}
+.passport .leaf.f {
+  transform: rotateY(-180deg);
+}
+.passport .pg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 3px 14px 14px 3px;
+}
+.passport .pg.b {
+  transform: rotateY(180deg);
+  border-radius: 14px 3px 3px 14px;
+}
+.passport .pg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(30, 20, 10, 0.22), rgba(30, 20, 10, 0.05) 5%, transparent 13%);
+}
+.passport .pg.b::after {
+  background: linear-gradient(270deg, rgba(30, 20, 10, 0.22), rgba(30, 20, 10, 0.05) 5%, transparent 13%);
+}
+.passport .bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 420px;
+  height: 596px;
+}
+.passport .map {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 420px;
+  height: 580px;
+}
+.passport h2,
+.passport h3 {
+  font-family: var(--cond);
+  font-weight: 600;
+  color: inherit;
+  margin: 0;
+  line-height: 1.1;
+}
+.passport .in {
+  position: absolute;
+  inset: 26px 30px 40px;
+}
+.passport .in h2 {
+  font-size: 34px;
+}
+.passport p {
+  margin: 0;
+}
+.passport .no {
+  position: absolute;
+  right: 30px;
+  bottom: 12px;
+  font-size: 14px;
+  color: var(--soft);
+}
+.passport .b .no {
+  right: auto;
+  left: 30px;
+}
+.passport .pp-cover {
+  background: var(--cover);
+  color: var(--foil);
+  text-align: center;
+  cursor: pointer;
+}
+.passport .vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.passport .pp-cover.pg {
+  border-radius: 3px 13px 13px 3px;
+}
+.passport .pp-cover.pg.b {
+  border-radius: 13px 3px 3px 13px;
+}
+.passport .yr {
+  position: absolute;
+  right: 30px;
+  top: 14px;
+  font: 600 24px/1 var(--cond);
+  color: var(--soft);
+}
+.passport .b .yr {
+  right: auto;
+  left: 30px;
+}
+.passport .st {
+  position: absolute;
+  width: 212px;
+  height: 200px;
+  cursor: pointer;
+  overflow: visible;
+}
+.passport .st text,
+.passport .map text {
+  font-family: var(--cond);
+}
+.passport .st:focus {
+  outline: none;
+}
+.passport .st:focus-visible {
+  outline: 3px solid #ffb000;
+  outline-offset: -4px;
+  border-radius: 12px;
+}
+.passport .hit {
+  opacity: 0.9;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.passport .st:hover .hit,
+.passport .st.on .hit {
+  opacity: 1;
+}
+.passport .st.on .hit {
+  animation: pp-hit 0.32s ease-out;
+}
+@keyframes pp-hit {
+  from {
+    transform: scale(1.35);
+  }
+  60% {
+    transform: scale(0.97);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.passport .st .p {
+  fill: var(--paper);
+}
+.passport .st .i {
+  fill: currentColor;
+}
+.passport .st .l {
+  fill: none;
+  stroke: var(--paper);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.passport .st .k {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+.passport .st .sky path {
+  stroke: var(--paper);
+  stroke-width: 0.7;
+  opacity: 0.32;
+}
+.passport .id {
+  display: grid;
+  grid-template-columns: 142px 1fr;
+  gap: 18px;
+  margin-top: 14px;
+}
+.passport .id img {
+  width: 142px;
+  height: 183px;
+  border-radius: 3px;
+  display: block;
+  object-fit: cover;
+}
+.passport dl.lo {
+  margin-top: 14px;
+}
+.passport .hd h2 {
+  font-size: 25px;
+}
+.passport .gh {
+  position: absolute;
+  right: 0;
+  bottom: 32px;
+  width: 62px;
+  height: 80px;
+  opacity: 0.3;
+  filter: grayscale(1);
+  border-radius: 3px;
+}
+.passport .nt2 {
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  font-size: 14px;
+  color: var(--soft);
+}
+.passport dl {
+  margin: 16px 0 0;
+  display: grid;
+  gap: 9px;
+  align-content: start;
+}
+.passport dt {
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--soft);
+  line-height: 1.2;
+}
+.passport dd {
+  margin: 0;
+  font-size: 17.5px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.passport .ld {
+  margin-top: 10px;
+  font-size: 17px;
+  line-height: 1.4;
+}
+.passport .un {
+  margin-top: 8px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.passport .sm {
+  margin-top: 12px;
+  font-size: 14.5px;
+  line-height: 1.35;
+}
+.passport ul {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+.passport .kd li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 54px;
+  border-bottom: 1px solid #1c2a3026;
+  margin: 0;
+}
+.passport .kd b {
+  flex: 1;
+  font: 600 20px/1.1 var(--cond);
+}
+.passport .kd span {
+  font: 600 26px/1 var(--cond);
+}
+.passport .big {
+  font: 600 104px/0.86 var(--cond);
+  margin-top: 18px;
+}
+.passport .br {
+  margin-top: 16px;
+  display: grid;
+  gap: 6px;
+  font: 500 18px/1.3 var(--cond);
+}
+.passport .br div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.passport .br b {
+  font-weight: 600;
+}
+.passport .br i {
+  height: 16px;
+  background: #5d3587;
+  border-radius: 2px;
+}
+.passport .vs {
+  margin-top: 20px;
+  display: grid;
+  gap: 10px;
+}
+.passport .vs div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #fff;
+  border: 1.5px solid #1b4790;
+  border-radius: 6px;
+  color: #1b4790;
+}
+.passport .vs b {
+  font: 600 18px/1.2 var(--cond);
+  color: var(--ink);
+}
+.passport .vs i {
+  font-style: normal;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.passport .jr {
+  margin-top: 10px;
+}
+.passport .jr li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 9px;
+  height: 31px;
+  margin: 0;
+  border-bottom: 1px solid #1c2a3024;
+  font: 500 16px/1 var(--cond);
+  white-space: nowrap;
+}
+.passport .tp {
+  margin-top: 16px;
+  display: grid;
+  gap: 14px;
+}
+.passport .tp div {
+  position: relative;
+  padding-left: 22px;
+}
+.passport .tp div::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--q);
+}
+.passport .tp h3 {
+  font-size: 21px;
+}
+.passport .tp p {
+  font-size: 15.5px;
+  line-height: 1.4;
+}
+.passport .lg {
+  position: absolute;
+  left: 30px;
+  bottom: 42px;
+  display: flex;
+  gap: 22px;
+  font: 500 17px/1 var(--cond);
+}
+.passport .lg span::before {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 8px;
+  border-radius: 4px;
+  margin-right: 8px;
+  background: var(--q);
+  vertical-align: 1px;
+}
+.passport .stop {
+  cursor: pointer;
+}
+.passport .stop:focus {
+  outline: none;
+}
+.passport .dot {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 3.5;
+}
+.passport .stop:hover .dot,
+.passport .stop.on .dot,
+.passport .stop:focus-visible .dot {
+  fill: #d85a30;
+}
+.passport .stop text {
+  font-size: 17px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+.passport .bar {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-top: 14px;
+  min-height: 112px;
+}
+.passport .ar {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--foil);
+  color: #3a1510;
+  font-size: 24px;
+  line-height: 1;
+}
+.passport .ar[aria-disabled="true"] {
+  background: var(--deep);
+  color: #7fa5ab;
+}
+.passport .cap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 14px;
+}
+.passport .cap img {
+  flex: none;
+  width: 148px;
+  height: 104px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin: 0;
+}
+.passport .cap b {
+  display: block;
+  font: 600 24px/1.15 var(--cond);
+  margin-bottom: 3px;
+}
+.passport .cap a {
+  color: #ffd9a0;
+  text-decoration: underline;
+}
+@media (max-width: 620px) {
+  .passport .tabs button {
+    padding: 0 11px;
+  }
+  .passport .bar {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .passport .cap {
+    order: 3;
+    flex: 1 0 100%;
+    flex-direction: column;
+  }
+  .passport .cap img {
+    width: 100%;
+    height: 190px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .passport * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.passport .id dl {
+  margin: 0;
+}
+.passport .lo div:last-child {
+  padding-right: 74px;
+}
+.passport {
+  padding: clamp(12px, 2.4vw, 22px);
+  border-radius: 14px;
+  margin: 0.75rem 0 2.25rem;
+}
+.passport .cap {
+  color: #fff;
+}
+.passport .cap b,
+.passport .cap span {
+  color: #fff;
+}
+.passport .nr {
+  font-size: 19px;
+  padding-top: 4px;
+}
+.passport .st {
+  transition: transform 0.2s;
+}
+.passport .st:hover {
+  transform: scale(1.05);
+  z-index: 2;
+}
+.passport dl.sum {
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  top: 432px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 0;
+}
+.passport .sum div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.passport .sum dd {
+  font: 600 58px/1 var(--cond);
+  color: #a62d1c;
+}
+.passport .cap {
+  scroll-margin: 24px;
+}
