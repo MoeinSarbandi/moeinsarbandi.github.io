@@ -1,0 +1,224 @@
+# French CV, shown at /fr/cv/ (layout cv_fr). The English version is _data/cv.yml: update both together.
+# Keep quotes around any text that contains ": ".
+cv:
+  name: Moein Sarbandi
+  label: Doctorant MSCA en automatique
+  email: moein.sarbandi@ec-nantes.fr
+  website: https://moeinsarbandi.github.io/fr/
+  location: Nantes, France
+  summary: Doctorant au LS2N (équipe CODEx), à Centrale Nantes, financé par le réseau doctoral DENSE dans le cadre des Actions Marie Skłodowska-Curie. Je développe des méthodes de commande robuste, basée sur les données et par apprentissage pour les systèmes non linéaires incertains, avec des applications aux éoliennes flottantes en mer.
+
+  sections:
+    Expérience professionnelle:
+      - company: LS2N (équipe CODEx), Centrale Nantes
+        position: Doctorant MSCA, réseau doctoral DENSE
+        location: Nantes, France
+        start_date: 2024-10-01
+        end_date: en cours
+        summary: Commande robuste, basée sur les données et par apprentissage pour les systèmes non linéaires incertains, avec application aux éoliennes flottantes en mer.
+        highlights:
+          - Commande adaptative et robuste par modes glissants, CLF-QP et synthèse d’observateurs non linéaires
+          - "Commande basée sur les données : lemme fondamental de Willems, informativité robuste, méthodes de Koopman et DeePC"
+          - Commande assistée par réseaux de neurones, avec des garanties de stabilité rigoureuses
+          - Validation avec MATLAB/Simulink, OpenFAST et des plateformes expérimentales _software-in-the-loop_
+
+      - company: Cyprus University of Technology, Sustainable Power Systems Lab
+        position: Séjour de recherche (secondment MSCA)
+        location: Paphos et Limassol, Chypre
+        start_date: 2026-11-02
+        end_date: 2026-11-16
+        summary: Déplacement DENSE associant la conférence MEDPOWER 2026 et un séjour de recherche au Sustainable Power Systems Lab, auprès du professeur Petros Aristidou.
+        highlights:
+          - Présentation à MEDPOWER 2026 (4 novembre) de travaux sur la commande d’éoliennes flottantes raccordées au réseau
+          - Visite technique de l’Electricity Authority of Cyprus, l’entreprise publique d’électricité de Chypre
+          - Échanges scientifiques sur la commande basée sur les données et la régulation de tension pour les réseaux de distribution actifs
+
+      - company: Centrale Nantes, master EU-CORE
+        position: "Enseignement : cours et travaux pratiques, NOLCO"
+        location: Nantes, France
+        start_date: 2026-09-01
+        end_date: 2027-01-31
+        summary: "Commande non linéaire des éoliennes, enseignement assuré avec le professeur Franck Plestan (12 h, 32 étudiants) : cours et TP en 2026 (TP uniquement en 2025), puis séances de TP du cours _Nonlinear Control Systems_ en janvier 2027."
+
+      - company: Université technique de Brandebourg Cottbus-Senftenberg (BTU)
+        position: Séjour de recherche (secondment MSCA)
+        location: Cottbus, Allemagne
+        start_date: 2025-04-01
+        end_date: 2025-05-31
+        summary: Recherche sur la commande basée sur les données au sein du réseau DENSE, auprès du Pr Johannes Schiffer et du Dr Juan E. Machado.
+
+      - company: Centrale Nantes, master EU-CORE
+        position: Encadrement d’étudiants de master
+        location: Nantes, France
+        start_date: 2025-01-01
+        end_date: en cours
+        summary: Définition de projets de recherche et réunions d’encadrement hebdomadaires avec les étudiants du master européen _Control of Renewable Energy Systems_ ; au total, 7 projets de recherche de master et 15 étudiants encadrés (5 projets en cours en 2026-2027 et 2 projets en 2025).
+
+      - company: Centrale Nantes
+        position: "Enseignement : cours SIMUS (introduction à MATLAB et Simulink)"
+        location: Nantes, France
+        start_date: 2025-09-01
+        end_date: 2025-12-31
+        summary: 16 h, 15 étudiants.
+        highlights:
+          - Cours, conception et correction des devoirs et des examens
+
+      - company: Centrale Nantes, master EU-CORE
+        position: "Enseignement : travaux pratiques, NOLCO (commande non linéaire des éoliennes)"
+        location: Nantes, France
+        start_date: 2025-09-01
+        end_date: 2025-12-31
+        summary: 16 h, 17 étudiants.
+        highlights:
+          - Enseignement assuré avec le professeur Franck Plestan
+          - "Travaux pratiques en deux parties : commande aérodynamique et commande électrique de la génératrice synchrone à aimants permanents (PMSG)"
+
+      - company: Université de technologie K. N. Toosi
+        position: Assistant d’enseignement, commande optimale
+        location: Téhéran, Iran
+        start_date: 2021-01-01
+        end_date: 2022-12-31
+        highlights:
+          - Participation à l’enseignement, conception et correction des projets, des examens et des interrogations
+
+      - company: Université de technologie K. N. Toosi
+        position: Assistant d’enseignement, identification des systèmes
+        location: Téhéran, Iran
+        start_date: 2021-01-01
+        end_date: 2021-12-31
+        highlights:
+          - Participation à l’enseignement, conception et correction des devoirs, gestion du site web du cours
+
+    Formation:
+      - institution: Centrale Nantes
+        location: Nantes, France
+        url: https://www.ec-nantes.fr
+        area: Automatique
+        studyType: Doctorat
+        start_date: 2024-10-01
+        end_date: 2027-09-30
+        highlights:
+          - "Thèse : _Robust, Data-Driven, and Learning-Based Control of Uncertain Nonlinear Systems, with Application to Floating Wind Turbines_ (commande robuste, basée sur les données et par apprentissage pour les systèmes non linéaires incertains, avec application aux éoliennes flottantes)"
+          - "Encadrement : professeurs Franck Plestan et Mohamed Assaad Hamida"
+          - Doctorant Marie Skłodowska-Curie du réseau doctoral DENSE
+          - "Fin prévue : septembre 2027"
+
+      - institution: Université de technologie K. N. Toosi
+        location: Téhéran, Iran
+        area: Génie électrique, spécialité automatique
+        studyType: Master (MSc)
+        start_date: 2019-09-01
+        end_date: 2022-09-01
+        highlights:
+          - "Moyenne : 18,36/20 ; moyenne générale cumulée (CGPA) : 3,88/4"
+          - "Mémoire : _Sensitivity Analysis of Components of a Wind Turbine Using Monte Carlo Simulation_ (analyse de sensibilité des composants d’une éolienne par simulation de Monte-Carlo)"
+          - "Encadrement : professeur Hamid Khaloozadeh"
+
+    Thèmes de recherche:
+      - name: Commande non linéaire adaptative et robuste
+        icon: fa-solid fa-sliders
+        keywords: commande par modes glissants intégraux, super-twisting, méthodes à gain adaptatif, CLF-QP
+      - name: Commande basée sur les données
+        icon: fa-solid fa-database
+        keywords: lemme fondamental de Willems, informativité robuste, QMI et S-lemme, méthodes fondées sur l’opérateur de Koopman
+      - name: Commande par apprentissage
+        icon: fa-solid fa-brain
+        keywords: réseaux de neurones à apprentissage en ligne, intégrés à la synthèse classique par modes glissants
+      - name: Commande prédictive
+        icon: fa-solid fa-chart-line
+        keywords: à base de modèle (MPC) et basée sur les données (DeePC)
+      - name: Synthèse d’observateurs non linéaires
+        icon: fa-solid fa-eye
+        keywords: observateurs par modes glissants d’ordre 2 pour l’estimation de l’état et des perturbations
+      - name: Applications
+        icon: fa-solid fa-wind
+        keywords: systèmes d’énergies renouvelables, en particulier les éoliennes flottantes en mer
+
+    Distinctions:
+      - title: Bourse doctorale des Actions Marie Skłodowska-Curie (MSCA)
+        date: 2024-10-01
+        awarder: Horizon Europe, réseau doctoral DENSE
+        summary: Bourse doctorale à Centrale Nantes / LS2N, 2024-2027.
+      - title: Article de conférence très bien évalué, avec invitation à le soumettre à un numéro spécial de revue
+        date: 2026-11-04
+        awarder: MEDPOWER 2026
+        summary: Article présenté à Paphos (Chypre), avec invitation à le soumettre au numéro spécial « Selected papers from MEDPOWER 2026 » de la revue _Sustainable Energy, Grids and Networks_.
+      - title: Présentation sélectionnée parmi les meilleures
+        date: 2026-07-01
+        awarder: Séminaire des doctorantes et doctorants SIS Pays de la Loire et SPI.bzh
+        summary: Présentation retenue parmi les meilleures du séminaire des écoles doctorales, à Vannes.
+      - title: 2e place parmi tous les étudiants de master en automatique
+        date: 2022-01-01
+        awarder: Université de technologie K. N. Toosi
+        summary: Classement établi à l’échelle de l’université, province de Téhéran, Iran.
+      - title: Parmi les 1,2 % de candidats les mieux classés au concours national d’entrée en master
+        date: 2019-08-01
+        awarder: National Organization of Educational Testing, Iran
+        summary: Concours national d’entrée en master de génie électrique, avec environ 14 000 candidats dans tout le pays.
+
+    Activités scientifiques:
+      - bullet: "Relecteur pour des revues (plus de 40 évaluations réalisées pour 14 revues) : Automatica, IEEE Transactions on Cybernetics, IEEE Transactions on Power Systems, IEEE Transactions on Aerospace and Electronic Systems, ISA Transactions, Energy, Energy Reports, Scientific Reports, Wind Engineering, The Journal of Supercomputing, International Journal of Intelligent Robotics and Applications, International Journal of Machine Learning and Cybernetics, IFAC Journal of Systems and Control et Advanced Modeling and Simulation in Engineering Sciences"
+      - bullet: "Relecteur pour des conférences : Congrès mondial de l’IFAC 2026, American Control Conference 2026, European Control Conference 2027"
+      - bullet: "Membre du comité d’organisation : Wind Energy Science Conference 2025, Nantes"
+
+    Exposés et présentations:
+      - bullet: "« Data-Based Sliding-Mode Control: From Estimation to Data-Driven Design », Journée CODEx (séminaire interne), Centrale Nantes, France (11 septembre 2026)"
+      - bullet: "« Data-Based Control Application to Wind Turbines », [école d’hiver EU-CORE 2026](https://www.ec-nantes.fr/centrale-nantes/news/eu-core-winter-school-2026), Centrale Nantes, France (février 2026)"
+      - bullet: "« Novel Wind Speed Estimation Method for Wind Turbines Using the Sliding-Mode Approach », [Journées scientifiques de l’éolien 2026](https://www.jse-2026.fr/), Centrale Méditerranée, Marseille, France (février 2026)"
+      - bullet: "« Data-Based Sliding-Mode Control, Application to Floating Offshore Wind Turbines », [atelier du GDR MACS « Data-Driven Control and Analysis of Dynamical Systems »](https://pkergus.github.io/workshop_datadriven.html), ENSEEIHT, Toulouse, France (octobre 2025)"
+      - bullet: "Tutoriel : introduction à OpenFAST avec MATLAB/Simulink, séance d’accueil des nouveaux étudiants du master EU-CORE, Centrale Nantes, France (2025)"
+
+    Certificats:
+      - name: Nonlinear and Data-Driven Model Predictive Control
+        date: 2026-03-01
+        issuer: EECI International Graduate School on Control, CentraleSupélec, Paris-Saclay
+        icon: fa-solid fa-gears
+        url: /assets/pdf/certificates/nonlinear_datadriven_mpc.pdf
+      - name: "Supervised Machine Learning: Regression and Classification"
+        date: 2023-04-01
+        issuer: Coursera, Dr Andrew Ng
+        icon: fa-solid fa-chart-line
+        url: https://coursera.org/verify/HYGREWCUE5KH
+      - name: Advanced Learning Algorithms
+        date: 2023-03-01
+        issuer: Coursera, Dr Andrew Ng
+        icon: fa-brands fa-python
+        url: https://coursera.org/verify/NRPUWC72QESD
+      - name: Writing in the Sciences
+        date: 2023-03-01
+        issuer: Stanford Online, Dr Kristin Sainani
+        icon: fa-solid fa-pen-nib
+        url: https://coursera.org/verify/EGHQH8MKM5Y4
+
+    Compétences:
+      - name: Automatique
+        level: niveau avancé
+        icon: fa-solid fa-sliders
+        keywords: commande par modes glissants, observateurs non linéaires, commande basée sur les données, commande adaptative par réseaux de neurones, commande prédictive
+      - name: Logiciels et simulation
+        level: niveau avancé
+        icon: fa-solid fa-laptop-code
+        keywords: MATLAB, Simulink, OpenFAST, Python, TensorFlow, scikit-learn, NumPy, LaTeX
+      - name: Outils de recherche
+        level: niveau avancé
+        icon: fa-solid fa-screwdriver-wrench
+        keywords: Zotero, EndNote, Mendeley, Microsoft Office, documentation technique, analyse expérimentale
+
+    Langues:
+      - name: Persan
+        summary: langue maternelle
+      - name: Anglais
+        summary: "C1 (IELTS Academic, score global : 7,0)"
+      - name: Français
+        summary: A2 (niveau élémentaire)
+
+    Références:
+      - name: Pr Franck Plestan
+        icon: fa-solid fa-user-tie
+        reference: Professeur (LS2N) et directeur de la recherche de Centrale Nantes
+      - name: Pr Mohamed Assaad Hamida
+        icon: fa-solid fa-user-tie
+        reference: Professeur, Centrale Nantes
+      - name: Pr Hamid Khaloozadeh
+        icon: fa-solid fa-user-tie
+        reference: Professeur, Université de technologie K. N. Toosi

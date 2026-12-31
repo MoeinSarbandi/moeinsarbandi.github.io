@@ -1,0 +1,86 @@
+# Interface text for the two versions of the site (English at /, French at /fr/).
+#
+# Where the French content lives:
+#   _pages/fr/          French pages; `translation_of` gives the English URL of the same page
+#   _data/cv_fr.yml     French CV
+#   _data/gallery.yml   `fr:` under each event, `alt_fr:` under each photo
+#   _data/passport_fr.yml  research passport of the gallery page
+#   _news/*.md          `fr:` in the front matter
+# Anything that has no French text yet is shown in English on the French pages.
+
+en:
+  urls:
+    news: /news/
+    publications: /publications/
+  nav:
+    toggle: Toggle navigation
+    search: Search
+    open_search: Open search
+    theme: Change theme
+    change_theme: Change color theme
+  news:
+    heading: news
+    region: Research news, scroll for older updates
+    view_all: View all news
+    empty: No news yet.
+  publications:
+    heading: selected publications
+    view_all: View all publications
+  projects:
+    programme: EU-CORE MSc
+    completed: Completed
+    students: "Students:"
+    and: "&amp;"
+    topics: Project topics
+    view: View
+    details: View project details
+  gallery:
+    years: Gallery years
+    browse: Browse by year
+    events: highlights
+    highlights: Event highlights
+    open_image: "Open image:"
+    read_more: Read more
+    show_less: Show less
+
+fr:
+  urls:
+    news: /fr/actualites/
+    publications: /fr/publications/
+  nav:
+    toggle: Afficher ou masquer le menu
+    search: Rechercher
+    open_search: Ouvrir la recherche
+    theme: Changer de thème
+    change_theme: Changer le thème de couleurs
+  contact_note: Le moyen le plus simple de me joindre est de m’écrire par courriel.
+  footer: >-
+    Doctorant en automatique ·
+    <a href="https://www.ls2n.fr" target="_blank">LS2N</a> /
+    <a href="https://www.ec-nantes.fr" target="_blank">Centrale Nantes</a>, France.
+  news:
+    heading: actualités
+    region: Actualités de la recherche, faire défiler pour voir les plus anciennes
+    view_all: Toutes les actualités
+    empty: Aucune actualité pour le moment.
+  publications:
+    heading: sélection de publications
+    view_all: Toutes les publications
+  projects:
+    programme: Master EU-CORE
+    completed: Terminé
+    students: "Étudiants :"
+    and: et
+    topics: Thèmes du projet
+    view: Voir
+    details: Voir le détail du projet
+  gallery:
+    years: Années de la galerie
+    browse: Parcourir par année
+    events: événements
+    highlights: Temps forts
+    open_image: "Ouvrir l’image :"
+    read_more: Lire la suite
+    show_less: Réduire
+  months: [janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]
+  months_short: [janv., févr., mars, avr., mai, juin, juil., août, sept., oct., nov., déc.]
