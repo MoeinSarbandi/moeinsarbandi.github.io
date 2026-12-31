@@ -681,7 +681,7 @@
       ? `<div class="pg ${b ? "b" : ""} ${q[0] ? "" : "pp-cover"}" data-p="${n}">${q[0] ? guil(TINT[q[0]]) : ""}${q[1]}${q[0] ? `<span class="no">${n}</span>` : ""}</div>`
       : '<div class="pg b pp-cover"></div>';
   };
-  root.innerHTML = `<nav class="tabs" aria-label="Passport sections">${TABS.map((t) => `<button type="button" data-g="${t[1]}">${t[0]}</button>`).join("")}</nav><div class="stage"><div class="book">${many(N, (n) => `<div class="leaf">${page(n * 2)}${page(n * 2 + 1, 1)}</div>`)}</div></div><div class="bar"><button type="button" class="ar" data-d="-1" aria-label="Previous page">‹</button><div class="cap" aria-live="polite"></div><button type="button" class="ar" data-d="1" aria-label="Next page">›</button></div>`;
+  root.innerHTML = `<nav class="tabs" aria-label="Passport sections">${TABS.map((t) => `<button type="button" data-g="${t[1]}">${t[0]}</button>`).join("")}</nav><div class="stage"><div class="book">${many(N, (n) => `<div class="leaf">${page(n * 2)}${page(n * 2 + 1, 1)}</div>`)}</div></div><div class="bar"><button type="button" class="ar" data-d="-1" aria-label="Previous page">‹</button><button type="button" class="zm" data-zoom>Zoom in</button><div class="cap" aria-live="polite"></div><button type="button" class="ar" data-d="1" aria-label="Next page">›</button></div>`;
 
   const $ = (s) => root.querySelector(s);
   const $$ = (s) => [...root.querySelectorAll(s)];
@@ -692,7 +692,10 @@
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let s = +root.dataset.open || 0;
   let side = 0;
-  let narrow = false;
+  let narrow = false; // one page at a time: a phone that is zoomed in
+  let phone = false;
+  let zoom = false;
+  let swiped = false;
   let timer = 0;
   const el = (tag, cls, text) => {
     const e = document.createElement(tag);
@@ -726,9 +729,13 @@
     });
   const place = () => {
     const w = stage.clientWidth;
-    narrow = w < 620;
-    const z = Math.min(1.12, narrow ? w / W : w / (2 * W));
-    let x = narrow ? (w - W * z) / 2 - (s === 0 || side ? W * z : 0) : (w - 2 * W * z) / 2 - (s === 0 ? (W * z) / 2 : 0);
+    phone = w < 620;
+    narrow = phone && zoom;
+    root.classList.toggle("phone", phone && s > 0);
+    $("[data-zoom]").textContent = zoom ? "Two pages" : "Zoom in";
+    const both = Math.min(1, w / (2 * W));
+    const z = narrow ? w / W : phone && s === 0 ? 0.62 : both;
+    const x = narrow ? (s === 0 || side ? -W * z : 0) : (w - 2 * W * z) / 2 - (s === 0 ? (W * z) / 2 : 0);
     book.style.transform = `translate(${x}px,0) scale(${z})`;
     stage.style.height = `${H * z + 24}px`;
   };
@@ -762,7 +769,7 @@
     TABS.forEach((t, n) => t[1] <= s && (cur = n));
     $$(".tabs button").forEach((b, n) => b.setAttribute("aria-current", n === cur));
     $$(".on").forEach((q) => q.classList.remove("on"));
-    say(TABS[cur][0], HINT[s]);
+    say(TABS[cur][0], HINT[s] + (phone && !zoom && s ? " Tap a page to zoom in." : ""));
     $$(".ar").forEach((b) => b.setAttribute("aria-disabled", b.dataset.d < 0 ? s === 0 : s === N - 1 && (!narrow || side === 1)));
     place();
   };
@@ -794,8 +801,17 @@
     const h = e.target.closest(HOT);
     if (g) show(+g.dataset.g);
     else if (d) step(+d.dataset.d);
-    else if (h) pick(h);
+    else if (e.target.closest("[data-zoom]")) {
+      zoom = !zoom;
+      narrow = zoom;
+      show(s);
+    } else if (h) pick(h);
     else if (e.target.closest(".pp-cover") && s === 0) show(1);
+    else if (phone && !swiped && e.target.closest(".pg[data-p]")) {
+      zoom = !zoom;
+      narrow = zoom;
+      show(s, zoom && e.target.closest(".pg").dataset.p % 2 === 0 ? 1 : 0);
+    }
   });
   root.addEventListener("keydown", (e) => {
     const h = e.target.closest(HOT);
@@ -806,23 +822,33 @@
     else if (e.key === "ArrowLeft") step(-1);
   });
   let x0 = null;
-  stage.addEventListener("pointerdown", (e) => (x0 = e.clientX));
+  stage.addEventListener("pointerdown", (e) => {
+    x0 = e.clientX;
+    swiped = false;
+  });
   window.addEventListener("pointerup", (e) => {
-    if (x0 !== null && Math.abs(e.clientX - x0) > 50) step(e.clientX < x0 ? 1 : -1);
+    if (x0 !== null && Math.abs(e.clientX - x0) > 40) {
+      swiped = true;
+      step(e.clientX < x0 ? 1 : -1);
+    }
     x0 = null;
   });
   stage.addEventListener("pointercancel", () => (x0 = null));
   if (calm) $$(".map").forEach((m) => m.pauseAnimations && m.pauseAnimations());
   book.style.transition = "none";
-  narrow = stage.clientWidth < 620;
+  phone = stage.clientWidth < 620;
   show(s, 0, true);
   requestAnimationFrame(() => requestAnimationFrame(() => (book.style.transition = "")));
   let last = stage.clientWidth;
   new ResizeObserver(() => {
     if (stage.clientWidth === last) return;
-    const was = narrow;
+    const was = phone;
     last = stage.clientWidth;
     place();
-    if (was !== narrow) show(s, 0, true);
+    if (was !== phone) {
+      zoom = false;
+      narrow = false;
+      show(s, 0, true);
+    }
   }).observe(stage);
 })();
