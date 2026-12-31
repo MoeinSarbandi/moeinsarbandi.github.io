@@ -438,13 +438,23 @@
   }
   const draw = (t) => (t[0] === "conference" ? medal(t) : t[0] === "talk" ? medal(t, true) : t[0] === "visit" ? visa(t) : panel(t, t[0]));
   const TILT = [-5, 4, 6, -4, -7, 5, -4, 4, -5, 6, -6, 3, -4, 5, -3];
-  const slot = (n, row) => {
-    const t = TRIPS[n];
-    const left = (row + (n >> 1)) % 2 === 0;
-    return (
-      `<svg class="st" viewBox="-106 -100 212 200" style="${left ? "left:10px" : "right:10px"};top:${52 + row * 256}px;color:${INK[t[0]]}" role="button" tabindex="0" data-trip="${n}" aria-label="${esc(`${t[1]}, ${t[2]}, ${t[4]}, ${t[6]}`)}"><g transform="rotate(${TILT[n]})"><g class="hit">${draw(t)}${wear(196, 176)}</g></g></svg>` +
-      `<div class="nt" style="${left ? "left:230px" : "left:28px"};top:${64 + row * 256}px;--c:${INK[t[0]]}"><span>${esc(t[1])}</span><h3>${esc(t[4])}</h3><p>${esc(t[2])}, ${esc(t[3])}<br>${esc(t[6])}</p><p><b>${esc(t[8])}</b><br>${esc(t[9])}</p></div>`
-    );
+  // Stamp centres and size for a page with 2, 3, 4 or 5 stamps
+  const SPOTS = {
+    2: [1, [298, 158], [124, 294]],
+    3: [1, [118, 152], [298, 296], [122, 446]],
+    4: [0.94, [114, 146], [304, 214], [116, 362], [302, 446]],
+    5: [0.88, [112, 142], [307, 160], [210, 299], [112, 446], [308, 454]],
+  };
+  const stamps = (from, to) => {
+    const [z, ...at] = SPOTS[to - from];
+    return at
+      .map(([x, y], q) => {
+        const t = TRIPS[from + q];
+        const w = 212 * z;
+        const h = 200 * z;
+        return `<svg class="st" viewBox="-106 -100 212 200" style="left:${x - w / 2}px;top:${y - h / 2}px;width:${w}px;height:${h}px;color:${INK[t[0]]}" role="button" tabindex="0" data-trip="${from + q}" aria-label="${esc(`${t[1]}, ${t[2]}, ${t[4]}, ${t[6]}`)}"><g transform="rotate(${TILT[from + q]})"><g class="hit">${draw(t)}${wear(196, 176)}</g></g></svg>`;
+      })
+      .join("");
   };
 
   // Security-print style background: fine relief lines with an iris (rainbow) colour change across the page.
@@ -472,10 +482,21 @@
     grey: ["#b9b3aa", "#a9b6ba", "#b9b3aa"],
   };
   const count = (y) => TRIPS.filter((t) => t[6].includes(y)).length;
-  const trips = (y, a, b, extra = "") => `<div class="yr">${y}</div>${slot(a, 0)}${b === null ? extra : slot(b, 1)}`;
+  const REVIEWS = { 2024: 8, 2025: 15, 2026: 25 };
+  // One year fills one spread: the first half of its stamps on the left page, the rest on the right.
+  const year = (y, extra = "") => {
+    const a = TRIPS.findIndex((t) => t[6].includes(y));
+    const n = count(y);
+    const m = a + Math.ceil(n / 2);
+    return [
+      `<div class="yr">${y}</div>${stamps(a, m)}`,
+      `<div class="yr nr">${n} stamps, ${REVIEWS[y]} peer reviews</div>${stamps(m, a + n)}${extra}`,
+    ];
+  };
   const inner = (h, body) => `<div class="in"><h2>${h}</h2>${body}</div>`;
   const list = (rows, c) => `<div class="tp">${rows.map((r) => `<div style="--q:${c || r[2]}"><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join("")}</div>`;
-  const summary = `<div class="sum"><h3>2025 in numbers</h3><dl><div><dt>stamps</dt><dd>${count("2025")}</dd></div><div><dt>countries</dt><dd>${new Set(TRIPS.filter((t) => t[6].includes("2025")).map((t) => t[3])).size}</dd></div><div><dt>peer reviews</dt><dd>15</dd></div></dl></div>`;
+  const in2025 = TRIPS.filter((t) => t[6].includes("2025"));
+  const summary = `<dl class="sum"><div><dt>countries</dt><dd>${new Set(in2025.map((t) => t[3])).size}</dd></div><div><dt>research visit</dt><dd>${in2025.filter((t) => t[0] === "visit").length}</dd></div><div><dt>talks given</dt><dd>${in2025.filter((t) => /presenter|speaker/i.test(t[8])).length}</dd></div></dl>`;
 
   const JOURNALS = [
     ["Wind Engineering", 16],
@@ -549,14 +570,8 @@
         `<p class="ld">The shape and the ink show what kind of event it was.</p><ul class="kd">${KINDS.map((q) => `<li style="color:${INK[q[0]]}"><svg width="34" height="30" viewBox="-14 -12 28 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">${ICON[q[0]]}</svg><b>${q[1]}</b><span>${TRIPS.filter((t) => t[0] === q[0]).length}</span></li>`).join("")}</ul><p class="ld">Click a stamp to see the event and a photo.</p>`
       ),
     ],
-    ["coral", trips(2025, 0, 1)],
-    ["coral", trips(2025, 2, 3)],
-    ["coral", trips(2025, 4, null, summary)],
-    ["blue", trips(2026, 5, 6)],
-    ["blue", trips(2026, 7, 8)],
-    ["blue", trips(2026, 9, 10)],
-    ["blue", trips(2026, 11, 12)],
-    ["blue", trips(2026, 13, 14)],
+    ...year("2025", summary).map((h) => ["coral", h]),
+    ...year("2026").map((h) => ["blue", h]),
     [
       "violet",
       inner(
@@ -644,16 +659,14 @@
     ["Holder", 1],
     ["2025", 2],
     ["2026", 3],
-    ["Reviewer", 6],
-    ["Teaching", 7],
-    ["Route map", 8],
-    ["2027", 9],
+    ["Reviewer", 4],
+    ["Teaching", 5],
+    ["Route map", 6],
+    ["2027", 7],
   ];
   const HINT = [
     "Turn the cover to open.",
     "Each shape is one kind of event.",
-    "Click a stamp to see the event.",
-    "Click a stamp to see the event.",
     "Click a stamp to see the event.",
     "Click a stamp to see the event.",
     "Peer review for journals and conferences.",
@@ -704,6 +717,7 @@
       cap.append(m);
     }
     cap.append(d);
+    if (extra) cap.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
   };
   const rest = () =>
     leaves.forEach((f, n) => {
@@ -767,7 +781,7 @@
     e.classList.add("on");
     if (e.dataset.stop) return say(STOPS[e.dataset.stop][0], STOPS[e.dataset.stop][7]);
     const t = TRIPS[e.dataset.trip];
-    say(`${t[1]}: ${t[4]}`, `${t[2]}, ${t[3]}. ${t[6]}. ${t[9]}`, {
+    say(`${t[1]}: ${t[4]}`, `${t[2]}, ${t[3]}. ${t[6]}. ${t[8]}. ${t[9]}`, {
       photo: t[12] && base + t[12],
       alt: `${t[4]}, ${t[2]}`,
       link: t[11] && `${gallery}#${t[11]}`,
@@ -778,7 +792,7 @@
     const g = e.target.closest("[data-g]");
     const d = e.target.closest("[data-d]");
     const h = e.target.closest(HOT);
-    if (g) show(+g.dataset.g, narrow && g.dataset.g === "3" ? 1 : 0);
+    if (g) show(+g.dataset.g);
     else if (d) step(+d.dataset.d);
     else if (h) pick(h);
     else if (e.target.closest(".pp-cover") && s === 0) show(1);
@@ -801,7 +815,7 @@
   if (calm) $$(".map").forEach((m) => m.pauseAnimations && m.pauseAnimations());
   book.style.transition = "none";
   narrow = stage.clientWidth < 620;
-  show(s, narrow && s === 3 ? 1 : 0, true);
+  show(s, 0, true);
   requestAnimationFrame(() => requestAnimationFrame(() => (book.style.transition = "")));
   let last = stage.clientWidth;
   new ResizeObserver(() => {

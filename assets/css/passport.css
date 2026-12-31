@@ -235,53 +235,6 @@
   stroke-width: 0.7;
   opacity: 0.32;
 }
-.passport .nt {
-  position: absolute;
-  width: 164px;
-  display: grid;
-  gap: 7px;
-  justify-items: start;
-}
-.passport .nt span {
-  background: var(--c);
-  color: #fff;
-  border-radius: 3px;
-  padding: 2px 8px;
-  font: 600 15px/1.35 var(--cond);
-}
-.passport .nt h3 {
-  font-size: 20px;
-}
-.passport .nt p {
-  font-size: 14.5px;
-  line-height: 1.4;
-}
-.passport .nt b {
-  font-weight: 600;
-}
-.passport .sum {
-  position: absolute;
-  left: 30px;
-  right: 30px;
-  top: 330px;
-}
-.passport .sum h3 {
-  font-size: 24px;
-}
-.passport .sum dl {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin: 14px 0 0;
-}
-.passport .sum dl div {
-  display: flex;
-  flex-direction: column-reverse;
-}
-.passport .sum dd {
-  font: 600 64px/1 var(--cond);
-  color: #a62d1c;
-}
 .passport .id {
   display: grid;
   grid-template-columns: 142px 1fr;
@@ -586,4 +539,35 @@
 .passport .cap b,
 .passport .cap span {
   color: #fff;
+}
+.passport .nr {
+  font-size: 19px;
+  padding-top: 4px;
+}
+.passport .st {
+  transition: transform 0.2s;
+}
+.passport .st:hover {
+  transform: scale(1.05);
+  z-index: 2;
+}
+.passport dl.sum {
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  top: 432px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 0;
+}
+.passport .sum div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.passport .sum dd {
+  font: 600 58px/1 var(--cond);
+  color: #a62d1c;
+}
+.passport .cap {
+  scroll-margin: 24px;
 }
