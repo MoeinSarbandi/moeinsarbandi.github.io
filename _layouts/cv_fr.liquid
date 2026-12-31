@@ -1,0 +1,98 @@
+---
+layout: default
+---
+{% comment %}
+  French CV, from _data/cv_fr.yml. The al_folio_cv plugin only reads _data/cv.yml and has fixed English
+  headings, so this layout prints the French headings and reuses the plugin's own section templates.
+{% endcomment %}
+{% assign cv = site.data.cv_fr.cv %}
+<link rel="stylesheet" href="{{ '/assets/css/al-folio-cv.css' | relative_url | bust_file_cache }}">
+
+<div class="post">
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+    <p class="post-description">{{ page.description }}</p>
+  </header>
+
+  <article>
+    <div class="cv">
+      <div class="card mt-3 p-3">
+        <h3 class="card-title font-weight-medium" id="coordonnees">Coordonnées</h3>
+        <table class="table table-cv table-sm table-borderless">
+          <tr>
+            <td class="p-1 pr-2 font-weight-bold"><b>Nom</b></td>
+            <td class="p-1 pl-2 font-weight-light">{{ cv.name }}</td>
+          </tr>
+          <tr>
+            <td class="p-1 pr-2 font-weight-bold"><b>Fonction</b></td>
+            <td class="p-1 pl-2 font-weight-light">{{ cv.label }}</td>
+          </tr>
+          <tr>
+            <td class="p-1 pr-2 font-weight-bold"><b>Courriel</b></td>
+            <td class="p-1 pl-2 font-weight-light">{{ cv.email }}</td>
+          </tr>
+          <tr>
+            <td class="p-1 pr-2 font-weight-bold"><b>Lieu</b></td>
+            <td class="p-1 pl-2 font-weight-light">{{ cv.location }}</td>
+          </tr>
+          <tr>
+            <td class="p-1 pr-2 font-weight-bold"><b>Site web</b></td>
+            <td class="p-1 pl-2 font-weight-light">
+              <a href="{{ cv.website }}" target="_blank">{{ cv.website }}</a>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="card mt-3 p-3">
+        <h3 class="card-title font-weight-medium" id="profil">Profil</h3>
+        <p>{{ cv.summary | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+      </div>
+
+      {% for section in cv.sections %}
+        {% assign section_title = section[0] %}
+        {% assign entries = section[1] %}
+        <div class="card mt-3 p-3">
+          <h3 class="card-title font-weight-medium" id="{{ section_title | slugify: 'latin' }}">{{ section_title }}</h3>
+          <div>
+            {% case section_title %}
+              {% when 'Expérience professionnelle' %}
+                {% comment %} Shows "2025" instead of "2025 - 2025" {% endcomment %}
+                {% capture experience %}{% include cv/experience.liquid %}{% endcapture %}
+                {{ experience | regex_replace: '(\d+)\s+-\s+\1', '\1' }}
+              {% when 'Formation' %}
+                {% include cv/education.liquid %}
+              {% when 'Distinctions' %}
+                {% include cv/awards.liquid %}
+              {% when 'Certificats' %}
+                {% include cv/certificates.liquid %}
+              {% when 'Références' %}
+                {% include cv/references.liquid %}
+              {% else %}
+                {% comment %} Lists of `bullet` entries, or of `name` with `keywords` or `summary` {% endcomment %}
+                {% for entry in entries %}
+                  {% if entry.bullet %}
+                    <ul class="card-text font-weight-light list-group list-group-flush">
+                      <li class="list-group-item">{{ entry.bullet | markdownify | remove: '<p>' | remove: '</p>' }}</li>
+                    </ul>
+                  {% else %}
+                    <div class="card-text font-weight-light py-2">
+                      {% if entry.icon %}<i class="{{ entry.icon }}"></i>{% endif %}
+                      <strong>{{ entry.name }}{% if entry.level %} ({{ entry.level }}){% endif %} :</strong>
+                      {{ entry.keywords | default: entry.summary }}
+                    </div>
+                  {% endif %}
+                {% endfor %}
+            {% endcase %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </article>
+</div>
+
+<style>
+  .cv h3 {
+    scroll-margin-top: 5rem;
+  }
+</style>

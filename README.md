@@ -20,6 +20,19 @@ My research focuses on robust and nonlinear control, sliding-mode control, data-
 
 The website is built with Jekyll and the **al-folio** academic website framework. Theme/runtime files are retained where they are needed for building, deploying, testing, or maintaining the site; example/demo content from the original template is not part of the website content.
 
+## French version
+
+The French site is at https://moeinsarbandi.github.io/fr/. When the English content changes, update the French text too:
+
+- Pages: `_pages/fr/` (`translation_of` is the URL of the English page)
+- News: the `fr:` text in each `_news/*.md` file
+- CV: `_data/cv_fr.yml`
+- Gallery: `fr:` and `alt_fr:` in `_data/gallery.yml`
+- Research passport: `_data/passport_fr.yml` (each English text of `assets/js/passport.js` with its French version)
+- Menu, buttons and month names: `_data/i18n.yml`
+
+News, projects, courses and gallery events that have no French text yet appear in English on the French pages. Publications need nothing: both lists come from `_bibliography/papers.bib`.
+
 ## Contact
 
 Moein Sarbandi  

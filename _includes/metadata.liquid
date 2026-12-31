@@ -51,6 +51,21 @@
   <meta name="keywords" content="{{ page.keywords | default: site.keywords | escape }}">
 {% endif %}
 
+{% if page.lang == 'fr' %}
+  {% assign english_url = page.translation_of %}
+  {% assign french_url = page.url %}
+{% else %}
+  {% assign french_page = site.pages | where: 'translation_of', page.url | first %}
+  {% assign english_url = page.url %}
+  {% assign french_url = french_page.url %}
+{% endif %}
+{% if english_url and french_url %}
+  <!-- Same page in the other language -->
+  <link rel="alternate" hreflang="en" href="{{ english_url | absolute_url }}">
+  <link rel="alternate" hreflang="fr" href="{{ french_url | absolute_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ english_url | absolute_url }}">
+{% endif %}
+
 {% assign is_blog_post = false %}
 {% if page.url != '/blog/index.html' and page.url contains '/blog/' %}
   {% unless page.url contains '/tag/' or page.url contains '/category/' %}
@@ -66,6 +81,9 @@
   <meta property="og:url" content="{{ seo_url }}">
   <meta property="og:description" content="{{ seo_description | escape }}">
   <meta property="og:locale" content="{{ page.og_locale | default: site.og_locale }}">
+  {% if english_url and french_url %}
+    <meta property="og:locale:alternate" content="{% if page.lang == 'fr' %}{{ site.og_locale }}{% else %}fr_FR{% endif %}">
+  {% endif %}
   {% if social_image %}
     <meta property="og:image" content="{{ social_image | absolute_url | escape }}">
     {% if social_image_alt %}
@@ -247,6 +265,9 @@
             "name": {{ author_name | strip | jsonify }}
         },
         "url": {{ seo_url | jsonify }},
+        {% if page.lang %}
+        "inLanguage": {{ page.lang | jsonify }},
+        {% endif %}
         "@type": "{% if is_blog_post %}BlogPosting{% else %}WebSite{% endif %}",
         "description": {{ seo_description | jsonify }},
         "headline": {{ seo_title | jsonify }},

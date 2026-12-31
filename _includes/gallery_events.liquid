@@ -1,0 +1,105 @@
+{% comment %}
+  Year menu and events from _data/gallery.yml, used by the English and French galleries.
+  French text comes from `fr:` (event) and `alt_fr:` (photo), or from the English fields if missing.
+{% endcomment %}
+{% assign t = site.data.i18n[page.lang] | default: site.data.i18n.en %}
+<nav class="gallery-year-nav" aria-label="{{ t.gallery.years }}">
+  <span>{{ t.gallery.browse }}</span>
+  {% for year_group in site.data.gallery %}
+    <a href="#year-{{ year_group.year }}">{{ year_group.year }}</a>
+  {% endfor %}
+</nav>
+
+<div class="academic-gallery">
+  {% for year_group in site.data.gallery %}
+    <section class="gallery-year" id="year-{{ year_group.year }}">
+      <header class="gallery-year-heading">
+        <h2>{{ year_group.year }}</h2>
+        <span>{{ year_group.events | size }} {{ t.gallery.events }}</span>
+      </header>
+
+      <div class="gallery-events">
+        {% for event in year_group.events %}
+          {% assign text = event %}
+          {% if page.lang == 'fr' and event.fr %}
+            {% assign text = event.fr %}
+          {% endif %}
+          {% assign highlights = text.highlights | default: event.highlights %}
+          {% assign photo_count = event.photos | size %}
+          {% if event.id == 'cyprus-research-visit-2026' %}
+            {% for photo in event.photos %}
+              {% assign gallery_asset = site.static_files | where: 'path', photo.path | first %}
+              {% unless gallery_asset %}
+                {% assign photo_count = 0 %}
+              {% endunless %}
+            {% endfor %}
+          {% endif %}
+          <article class="gallery-event{% if photo_count == 0 %} gallery-event-text-only{% endif %}" id="{{ event.id }}">
+            <div class="gallery-event-copy">
+              <div class="gallery-event-meta">
+                <span class="gallery-event-category">{{ text.category | default: event.category }}</span>
+                <span>{{ text.date | default: event.date }}</span>
+              </div>
+              <h3>{{ text.title | default: event.title }}</h3>
+              <p class="gallery-event-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>{{ text.location | default: event.location }}</p>
+              <p class="gallery-event-role">{{ text.role | default: event.role }}</p>
+              <p class="gallery-event-description" id="gallery-description-{{ event.id }}">{{ text.description | default: event.description }}</p>
+              <button
+                type="button"
+                class="gallery-description-toggle"
+                aria-controls="gallery-description-{{ event.id }}"
+                aria-expanded="false"
+                hidden
+              >{{ t.gallery.read_more }} <span aria-hidden="true">↓</span></button>
+              {% if highlights %}
+                <details class="gallery-event-details">
+                  <summary>{{ t.gallery.highlights }} <span class="gallery-event-highlights-count">({{ highlights | size }})</span></summary>
+                  <ul class="gallery-event-highlights">
+                    {% for highlight in highlights %}
+                      <li>{{ highlight }}</li>
+                    {% endfor %}
+                  </ul>
+                </details>
+              {% endif %}
+              {% if event.url %}
+                <a class="gallery-event-link" href="{{ event.url }}" target="_blank" rel="noopener noreferrer">
+                  {{ text.url_label | default: event.url_label }} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+              {% endif %}
+            </div>
+
+            {% if photo_count > 0 %}
+              <div class="gallery-event-media pswp-gallery gallery-count-{{ photo_count }}" id="gallery-{{ event.id }}">
+                {% for photo in event.photos %}
+                  {% assign photo_alt = photo.alt %}
+                  {% if page.lang == 'fr' and photo.alt_fr %}
+                    {% assign photo_alt = photo.alt_fr %}
+                  {% endif %}
+                  <a
+                    href="{{ photo.path | relative_url }}"
+                    data-pswp-width="{{ photo.width }}"
+                    data-pswp-height="{{ photo.height }}"
+                    target="_blank"
+                    aria-label="{{ t.gallery.open_image }} {{ photo_alt }}"
+                  >
+                    <img
+                      src="{{ photo.path | relative_url }}"
+                      width="{{ photo.width }}"
+                      height="{{ photo.height }}"
+                      alt="{{ photo_alt }}"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                    <span class="gallery-zoom" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+                  </a>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+
+{% endfor %}
+
+</div>

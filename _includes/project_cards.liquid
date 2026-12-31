@@ -1,0 +1,45 @@
+{% comment %}
+  Cards for the projects of one category (include.category: "opportunity" or "supervision").
+  Used by the English and French Projects pages. French cards take their text from the page
+  whose `translation_of` is the project URL, or show the English text if there is none.
+{% endcomment %}
+{% assign t = site.data.i18n[page.lang] | default: site.data.i18n.en %}
+{% capture and_separator %} {{ t.projects.and }} {% endcapture %}
+{% assign project_list = site.projects | where: "category", include.category | sort: "importance" %}
+<div class="student-opportunities">
+  {% for project in project_list %}
+    {% assign card = project %}
+    {% if page.lang == 'fr' %}
+      {% assign card = site.pages | where: 'translation_of', project.url | first | default: project %}
+    {% endif %}
+    <article class="student-opportunity"{% if page.lang == 'fr' and card.lang != 'fr' %} lang="en"{% endif %}>
+      <div class="student-opportunity-meta">
+        {% if include.category == 'supervision' %}
+          <span>{{ t.projects.completed }} · {{ project.year | default: "2025" }}</span>
+          <span>{{ t.projects.programme }}</span>
+        {% else %}
+          <span>{{ card.project_id }}</span>
+          <span>{{ card.status | default: t.projects.programme }} · {{ t.projects.programme }}</span>
+        {% endif %}
+      </div>
+      {% if project.image %}
+        <a class="student-opportunity-image-link" href="{{ card.url | relative_url }}" aria-label="{{ t.projects.view }} {{ card.title | escape }}">
+          <img class="student-opportunity-image" src="{{ project.image | relative_url }}" alt="{{ card.title | escape }}" loading="lazy">
+        </a>
+      {% endif %}
+      <h3><a href="{{ card.url | relative_url }}">{{ card.title }}</a></h3>
+      <p>{% if include.category == 'supervision' %}{{ card.summary | default: card.description }}{% else %}{{ card.description }}{% endif %}</p>
+      {% if project.students %}
+        <p class="student-opportunity-students"><strong>{{ t.projects.students }}</strong> {% for student in project.students %}{% unless forloop.first %}{% if page.lang == 'fr' and forloop.last == false %}, {% else %}{{ and_separator }}{% endif %}{% endunless %}{{ student }}{% endfor %}</p>
+      {% endif %}
+      {% if card.topics %}
+        <div class="student-opportunity-topics" aria-label="{{ t.projects.topics }}">
+          {% for topic in card.topics %}<span>{{ topic }}</span>{% endfor %}
+        </div>
+      {% endif %}
+      <a class="student-opportunity-link" href="{{ card.url | relative_url }}">
+        {{ t.projects.details }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>
+    </article>
+  {% endfor %}
+</div>

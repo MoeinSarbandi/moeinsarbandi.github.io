@@ -1,0 +1,95 @@
+<style>
+  .student-opportunities {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.25rem 0 2rem;
+  }
+
+  .student-opportunity {
+    display: flex;
+    flex-direction: column;
+    padding: 1.35rem;
+    border: 1px solid var(--global-divider-color, #d7d7d7);
+    border-radius: 0.85rem;
+    background: var(--global-bg-color, #fff);
+    box-shadow: 0 0.45rem 1.3rem rgba(0, 0, 0, 0.045);
+  }
+
+  .student-opportunity-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.4rem 0.8rem;
+    margin-bottom: 0.65rem;
+    color: var(--global-theme-color, #b509ac);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .student-opportunity-image-link {
+    display: block;
+    margin-bottom: 0.9rem;
+  }
+
+  .student-opportunity-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    border-radius: 0.5rem;
+  }
+
+  .student-opportunity h3 {
+    margin: 0 0 0.65rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .student-opportunity p {
+    margin-bottom: 0.9rem;
+    color: var(--global-text-color-light, #555);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .student-opportunity-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: auto 0 1rem;
+  }
+
+  .student-opportunity-topics span {
+    padding: 0.22rem 0.52rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--global-theme-color, #b509ac) 9%, var(--global-bg-color, #fff));
+    color: var(--global-text-color-light, #555);
+    font-size: 0.72rem;
+  }
+
+  .student-opportunity-link {
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .student-opportunity-link i {
+    margin-left: 0.25rem;
+    font-size: 0.72rem;
+    transition: transform 150ms ease;
+  }
+
+  .student-opportunity-link:hover i {
+    transform: translateX(0.18rem);
+  }
+
+  @media (max-width: 760px) {
+    .student-opportunities {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

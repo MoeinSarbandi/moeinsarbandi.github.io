@@ -1,0 +1,10 @@
+{% comment %}
+  Parse-safe wrapper for al_search custom tag.
+  Kept in an include so templates without the plugin can still render.
+  French pages list French entries instead (search_fr.liquid).
+{% endcomment %}
+{% if page.lang == 'fr' %}
+  {% include search_fr.liquid %}
+{% else %}
+  {% al_search_assets %}
+{% endif %}
