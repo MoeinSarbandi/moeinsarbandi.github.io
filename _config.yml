@@ -278,7 +278,7 @@ plugins:
   - al_comments
   - al_newsletter
 
-# Sitemap settings
+# Sitemap settings and French pages
 defaults:
   - scope:
       path: ""
@@ -290,6 +290,14 @@ defaults:
       path: "assets"
     values:
       sitemap: false
+  # French version of the site (/fr/)
+  - scope:
+      path: "_pages/fr"
+    values:
+      lang: fr
+      og_locale: fr_FR
+      og_image_alt: Moein Sarbandi, chercheur en automatique à Centrale Nantes et au LS2N
+      keywords: Moein Sarbandi, automatique, commande non linéaire, commande robuste, commande adaptative, commande basée sur les données, informativité des données, lemme fondamental de Willems, commande par modes glissants, super-twisting, modes glissants intégraux, observateurs non linéaires, opérateur de Koopman, DeePC, éoliennes flottantes, estimation de la vitesse du vent, OpenFAST, Centrale Nantes, LS2N, réseau doctoral DENSE
 
 sass:
   style: compressed
