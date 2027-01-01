@@ -12,20 +12,66 @@
     {% assign other_url = french_page.url | default: '/fr/' %}
     {% assign other_title = 'Version française' %}
   {% endif %}
-  {% capture language_link %}
-    <a
-      class="nav-link"
-      href="{{ other_url | relative_url }}"
-      lang="{{ other_lang }}"
-      hreflang="{{ other_lang }}"
-      title="{{ other_title }}"
-      style="padding: 0.5rem; color: var(--global-text-color)"
-    >
-      {{- other_lang | upcase -}}
-      <span class="sr-only">&nbsp;({{ other_title }})</span>
-    </a>
+  {% assign languages = 'en,fr' | split: ',' %}
+  {% capture language_switch %}
+    <div class="language-switch">
+      {% for language in languages %}
+        {% if language == other_lang %}
+          <a href="{{ other_url | relative_url }}" lang="{{ other_lang }}" hreflang="{{ other_lang }}" title="{{ other_title }}">
+            {{- language | upcase -}}
+            <span class="sr-only">&nbsp;({{ other_title }})</span>
+          </a>
+        {% else %}
+          <span aria-current="true">
+            {{- language | upcase -}}
+            <span class="sr-only">&nbsp;({{ nav_text.current_language }})</span>
+          </span>
+        {% endif %}
+      {% endfor %}
+    </div>
   {% endcapture %}
   <style>
+    /* Language switcher: EN | FR, with the current language in the theme color */
+    .language-switch {
+      display: flex;
+      white-space: nowrap;
+    }
+    .language-switch > * {
+      position: relative;
+      padding: 0.5rem;
+    }
+    .language-switch > a {
+      color: var(--global-text-color);
+      text-decoration: none;
+    }
+    .language-switch > a:hover {
+      color: var(--global-hover-color);
+    }
+    .language-switch > [aria-current] {
+      color: var(--global-theme-color);
+      font-weight: 500;
+    }
+    .language-switch > :last-child::before {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      height: 1em;
+      border-left: 1px solid var(--global-text-color);
+      content: '';
+      opacity: 0.35;
+      transform: translateY(-50%);
+    }
+    /* Tablets: a slightly tighter menu, so that both languages fit without an extra row */
+    @media (min-width: 576px) and (max-width: 991.98px) {
+      .navbar .navbar-menu-list .nav-item .nav-link {
+        padding-right: 0.4rem;
+        padding-left: 0.4rem;
+      }
+      .language-switch > * {
+        padding-right: 0.3rem;
+        padding-left: 0.3rem;
+      }
+    }
     /* Narrow tablets: a second menu row, so that the language link is not cut off */
     @media (min-width: 576px) and (max-width: 659.98px) {
       .navbar-menu-list {
@@ -60,7 +106,7 @@
       {% endif %}
       <!-- Small screens: language switcher and navbar toggle -->
       <div class="d-flex align-items-center ml-auto d-sm-none">
-        {{ language_link }}
+        {{ language_switch }}
         <button
           class="navbar-toggler collapsed navbar-toggler-main"
           type="button"
@@ -194,7 +240,7 @@
           {% endif %}
           <!-- Language switcher (larger screens) -->
           <li class="nav-item d-none d-sm-block">
-            {{ language_link }}
+            {{ language_switch }}
           </li>
         </ul>
       </div>
