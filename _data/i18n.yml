@@ -18,6 +18,7 @@ en:
     open_search: Open search
     theme: Change theme
     change_theme: Change color theme
+    current_language: current language
   news:
     heading: news
     region: Research news, scroll for older updates
@@ -53,6 +54,7 @@ fr:
     open_search: Ouvrir la recherche
     theme: Changer de thème
     change_theme: Changer le thème de couleurs
+    current_language: langue actuelle
   contact_note: Le moyen le plus simple de me joindre est de m’écrire par courriel.
   footer: >-
     Doctorant en automatique ·
