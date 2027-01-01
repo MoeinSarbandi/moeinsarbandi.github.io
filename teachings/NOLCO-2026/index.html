@@ -21,13 +21,54 @@
     --max-content-width: 930px;
   }
 </style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/WT1.png?v=5a65270c8dd13c5a1477792a78ee62a7"> <link rel="stylesheet" href="/assets/css/main.css?v=f0b101217084a90093badfe99ff9a7d1"> <link rel="canonical" href="https://moeinsarbandi.github.io/teachings/NOLCO-2026/"> </head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <style>
+    /* Language switcher: EN | FR, with the current language in the theme color */
+    .language-switch {
+      display: flex;
+      white-space: nowrap;
+    }
+    .language-switch > * {
+      position: relative;
+      padding: 0.5rem;
+    }
+    .language-switch > a {
+      color: var(--global-text-color);
+      text-decoration: none;
+    }
+    .language-switch > a:hover {
+      color: var(--global-hover-color);
+    }
+    .language-switch > [aria-current] {
+      color: var(--global-theme-color);
+      font-weight: 500;
+    }
+    .language-switch > :last-child::before {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      height: 1em;
+      border-left: 1px solid var(--global-text-color);
+      content: '';
+      opacity: 0.35;
+      transform: translateY(-50%);
+    }
+    /* Tablets: a slightly tighter menu, so that both languages fit without an extra row */
+    @media (min-width: 576px) and (max-width: 991.98px) {
+      .navbar .navbar-menu-list .nav-item .nav-link {
+        padding-right: 0.4rem;
+        padding-left: 0.4rem;
+      }
+      .language-switch > * {
+        padding-right: 0.3rem;
+        padding-left: 0.3rem;
+      }
+    }
     /* Narrow tablets: a second menu row, so that the language link is not cut off */
     @media (min-width: 576px) and (max-width: 659.98px) {
       .navbar-menu-list {
         flex-wrap: wrap !important;
       }
     }
-  </style> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Moein</span> Sarbandi </a> <div class="d-flex align-items-center ml-auto d-sm-none"> <a class="nav-link" href="/fr/enseignement/nolco-2026/" lang="fr" hreflang="fr" title="Version française" style="padding: 0.5rem; color: var(--global-text-color)">FR<span class="sr-only"> (Version française)</span> </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> </div> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">projects </a> </li> <li class="nav-item "> <a class="nav-link" href="/teaching/">teaching </a> </li> <li class="nav-item "> <a class="nav-link" href="/activities/">academic activities </a> </li> <li class="nav-item "> <a class="nav-link" href="/gallery/">gallery </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="nav-item d-none d-sm-block"> <a class="nav-link" href="/fr/enseignement/nolco-2026/" lang="fr" hreflang="fr" title="Version française" style="padding: 0.5rem; color: var(--global-text-color)">FR<span class="sr-only"> (Version française)</span> </a> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">NOLCO 2026, Nonlinear Wind Turbine Control Course and Lab</h1> <p class="post-description">A course and laboratory on nonlinear control design for variable-speed wind turbines in the EU-CORE Master Programme.</p> </header> <article> <div class="course"> <div class="course-info"> <p><strong>Instructor:</strong> Moein Sarbandi, Prof. Franck Plestan</p> <p><strong>Term:</strong> Fall</p> <p><strong>Location:</strong> École Centrale Nantes — EU-CORE Master Programme</p> </div> <h2 id="course-overview">Course Overview</h2> <p>The Fall 2026 course and laboratory expands the <a href="/teachings/NOLCO/">2025 NOLCO laboratory</a> into combined course and lab instruction. Topics include aerodynamic and PMSG electrical control, feedback linearization, sliding-mode control, and super-twisting algorithms for wind turbines. The course comprises 12 hours of instruction for 32 students, co-taught with Prof. Franck Plestan, and continues with Nonlinear Control Systems TP sessions in January 2027.</p> </div> </article> </div> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © Copyright 2026 Moein Sarbandi. PhD Researcher in Control Systems · <a href="https://www.ls2n.fr" target="_blank" rel="external nofollow noopener">LS2N</a> / <a href="https://www.ec-nantes.fr" target="_blank" rel="external nofollow noopener">Centrale Nantes</a>, France. Last updated: December 31, 2026. </div> </footer> <script>
+  </style> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Moein</span> Sarbandi </a> <div class="d-flex align-items-center ml-auto d-sm-none"> <div class="language-switch"> <span aria-current="true">EN<span class="sr-only"> (current language)</span> </span> <a href="/fr/enseignement/nolco-2026/" lang="fr" hreflang="fr" title="Version française">FR<span class="sr-only"> (Version française)</span> </a> </div> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> </div> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">projects </a> </li> <li class="nav-item "> <a class="nav-link" href="/teaching/">teaching </a> </li> <li class="nav-item "> <a class="nav-link" href="/activities/">academic activities </a> </li> <li class="nav-item "> <a class="nav-link" href="/gallery/">gallery </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="nav-item d-none d-sm-block"> <div class="language-switch"> <span aria-current="true">EN<span class="sr-only"> (current language)</span> </span> <a href="/fr/enseignement/nolco-2026/" lang="fr" hreflang="fr" title="Version française">FR<span class="sr-only"> (Version française)</span> </a> </div> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">NOLCO 2026, Nonlinear Wind Turbine Control Course and Lab</h1> <p class="post-description">A course and laboratory on nonlinear control design for variable-speed wind turbines in the EU-CORE Master Programme.</p> </header> <article> <div class="course"> <div class="course-info"> <p><strong>Instructor:</strong> Moein Sarbandi, Prof. Franck Plestan</p> <p><strong>Term:</strong> Fall</p> <p><strong>Location:</strong> École Centrale Nantes — EU-CORE Master Programme</p> </div> <h2 id="course-overview">Course Overview</h2> <p>The Fall 2026 course and laboratory expands the <a href="/teachings/NOLCO/">2025 NOLCO laboratory</a> into combined course and lab instruction. Topics include aerodynamic and PMSG electrical control, feedback linearization, sliding-mode control, and super-twisting algorithms for wind turbines. The course comprises 12 hours of instruction for 32 students, co-taught with Prof. Franck Plestan, and continues with Nonlinear Control Systems TP sessions in January 2027.</p> </div> </article> </div> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © Copyright 2027 Moein Sarbandi. PhD Researcher in Control Systems · <a href="https://www.ls2n.fr" target="_blank" rel="external nofollow noopener">LS2N</a> / <a href="https://www.ec-nantes.fr" target="_blank" rel="external nofollow noopener">Centrale Nantes</a>, France. Last updated: January 01, 2027. </div> </footer> <script>
   window.alFolio = {
     compatBootstrap: false
   };

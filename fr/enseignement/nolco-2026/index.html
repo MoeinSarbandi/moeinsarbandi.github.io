@@ -23,13 +23,54 @@
     --max-content-width: 930px;
   }
 </style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/WT1.png?v=5a65270c8dd13c5a1477792a78ee62a7"> <link rel="stylesheet" href="/assets/css/main.css?v=f0b101217084a90093badfe99ff9a7d1"> <link rel="canonical" href="https://moeinsarbandi.github.io/fr/enseignement/nolco-2026/"> </head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <style>
+    /* Language switcher: EN | FR, with the current language in the theme color */
+    .language-switch {
+      display: flex;
+      white-space: nowrap;
+    }
+    .language-switch > * {
+      position: relative;
+      padding: 0.5rem;
+    }
+    .language-switch > a {
+      color: var(--global-text-color);
+      text-decoration: none;
+    }
+    .language-switch > a:hover {
+      color: var(--global-hover-color);
+    }
+    .language-switch > [aria-current] {
+      color: var(--global-theme-color);
+      font-weight: 500;
+    }
+    .language-switch > :last-child::before {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      height: 1em;
+      border-left: 1px solid var(--global-text-color);
+      content: '';
+      opacity: 0.35;
+      transform: translateY(-50%);
+    }
+    /* Tablets: a slightly tighter menu, so that both languages fit without an extra row */
+    @media (min-width: 576px) and (max-width: 991.98px) {
+      .navbar .navbar-menu-list .nav-item .nav-link {
+        padding-right: 0.4rem;
+        padding-left: 0.4rem;
+      }
+      .language-switch > * {
+        padding-right: 0.3rem;
+        padding-left: 0.3rem;
+      }
+    }
     /* Narrow tablets: a second menu row, so that the language link is not cut off */
     @media (min-width: 576px) and (max-width: 659.98px) {
       .navbar-menu-list {
         flex-wrap: wrap !important;
       }
     }
-  </style> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/fr/"> <span class="font-weight-bold">Moein</span> Sarbandi </a> <div class="d-flex align-items-center ml-auto d-sm-none"> <a class="nav-link" href="/teachings/NOLCO-2026/" lang="en" hreflang="en" title="English version" style="padding: 0.5rem; color: var(--global-text-color)">EN<span class="sr-only"> (English version)</span> </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Afficher ou masquer le menu"> <span class="sr-only">Afficher ou masquer le menu</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> </div> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/fr/">accueil </a> </li> <li class="nav-item "> <a class="nav-link" href="/fr/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/fr/projets/">projets </a> </li> <li class="nav-item active"> <a class="nav-link" href="/fr/enseignement/">enseignement <span class="sr-only">(page actuelle)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/fr/activites/">activités </a> </li> <li class="nav-item "> <a class="nav-link" href="/fr/galerie/">galerie </a> </li> <li class="nav-item "> <a class="nav-link" href="/fr/cv/">CV </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Rechercher" aria-label="Ouvrir la recherche"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="nav-item d-none d-sm-block"> <a class="nav-link" href="/teachings/NOLCO-2026/" lang="en" hreflang="en" title="English version" style="padding: 0.5rem; color: var(--global-text-color)">EN<span class="sr-only"> (English version)</span> </a> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">NOLCO 2026 : cours et travaux pratiques de commande non linéaire des éoliennes</h1> <p class="post-description">Cours et travaux pratiques sur la synthèse de lois de commande non linéaires pour les éoliennes à vitesse variable, dans le master EU-CORE.</p> </header> <article> <div class="course"> <div class="course-info"> <p><strong>Enseignants :</strong> Moein Sarbandi, Pr Franck Plestan</p> <p><strong>Période :</strong> automne</p> <p><strong>Lieu :</strong> Centrale Nantes, master EU-CORE</p> </div> <h2 id="présentation">Présentation</h2> <p>L’enseignement de l’automne 2026 prolonge les <a href="/fr/enseignement/nolco-2025/">travaux pratiques NOLCO de 2025</a> en associant cours et travaux pratiques. Il aborde la commande aérodynamique et la commande électrique de la génératrice synchrone à aimants permanents (PMSG), la linéarisation par bouclage, la commande par modes glissants et les algorithmes de super-twisting pour les éoliennes. Il représente 12 heures pour 32 étudiants, assurées conjointement avec le professeur Franck Plestan, et se poursuit par des séances de TP du cours <em>Nonlinear Control Systems</em> en janvier 2027.</p> </div> </article> </div> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © 2026 Moein Sarbandi. Doctorant en automatique · <a href="https://www.ls2n.fr" target="_blank" rel="external nofollow noopener">LS2N</a> / <a href="https://www.ec-nantes.fr" target="_blank" rel="external nofollow noopener">Centrale Nantes</a>, France. Dernière mise à jour : 31 décembre 2026. </div> </footer> <script>
+  </style> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/fr/"> <span class="font-weight-bold">Moein</span> Sarbandi </a> <div class="d-flex align-items-center ml-auto d-sm-none"> <div class="language-switch"> <a href="/teachings/NOLCO-2026/" lang="en" hreflang="en" title="English version">EN<span class="sr-only"> (English version)</span> </a> <span aria-current="true">FR<span class="sr-only"> (langue actuelle)</span> </span> </div> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Afficher ou masquer le menu"> <span class="sr-only">Afficher ou masquer le menu</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> </div> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/fr/">accueil </a> </li> <li class="nav-item "> <a class="nav-link" href="/fr/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/fr/projets/">projets </a> </li> <li class="nav-item active"> <a class="nav-link" href="/fr/enseignement/">enseignement <span class="sr-only">(page actuelle)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/fr/activites/">activités </a> </li> <li class="nav-item "> <a class="nav-link" href="/fr/galerie/">galerie </a> </li> <li class="nav-item "> <a class="nav-link" href="/fr/cv/">CV </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Rechercher" aria-label="Ouvrir la recherche"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="nav-item d-none d-sm-block"> <div class="language-switch"> <a href="/teachings/NOLCO-2026/" lang="en" hreflang="en" title="English version">EN<span class="sr-only"> (English version)</span> </a> <span aria-current="true">FR<span class="sr-only"> (langue actuelle)</span> </span> </div> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">NOLCO 2026 : cours et travaux pratiques de commande non linéaire des éoliennes</h1> <p class="post-description">Cours et travaux pratiques sur la synthèse de lois de commande non linéaires pour les éoliennes à vitesse variable, dans le master EU-CORE.</p> </header> <article> <div class="course"> <div class="course-info"> <p><strong>Enseignants :</strong> Moein Sarbandi, Pr Franck Plestan</p> <p><strong>Période :</strong> automne</p> <p><strong>Lieu :</strong> Centrale Nantes, master EU-CORE</p> </div> <h2 id="présentation">Présentation</h2> <p>L’enseignement de l’automne 2026 prolonge les <a href="/fr/enseignement/nolco-2025/">travaux pratiques NOLCO de 2025</a> en associant cours et travaux pratiques. Il aborde la commande aérodynamique et la commande électrique de la génératrice synchrone à aimants permanents (PMSG), la linéarisation par bouclage, la commande par modes glissants et les algorithmes de super-twisting pour les éoliennes. Il représente 12 heures pour 32 étudiants, assurées conjointement avec le professeur Franck Plestan, et se poursuit par des séances de TP du cours <em>Nonlinear Control Systems</em> en janvier 2027.</p> </div> </article> </div> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © 2027 Moein Sarbandi. Doctorant en automatique · <a href="https://www.ls2n.fr" target="_blank" rel="external nofollow noopener">LS2N</a> / <a href="https://www.ec-nantes.fr" target="_blank" rel="external nofollow noopener">Centrale Nantes</a>, France. Dernière mise à jour : 1er janvier 2027. </div> </footer> <script>
   window.alFolio = {
     compatBootstrap: false
   };
